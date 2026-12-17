@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>张誉的造物桌 · AI 产品经理作品集（Agent / 应用方向）</title>
-  <meta name="description" content="张誉（2027 届）AI 产品经理作品集：商业 AI 营销工作台、AIGC 双层质检流水线、官网 V4.0 架构重构、开源 Codex Skill 与 4 件 0→1 独立产品。" />
+  <title>张誉的造物桌 · AI 产品作品集</title>
+  <meta name="description" content="张誉的 AI 产品与独立造物作品集：把好玩的念头，变成能上手的真实产品。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111216'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%23FAFAFC'%3EZ%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=4.1" />
+  <link rel="stylesheet" href="./styles.css?v=3.3.1" />
 </head>
 <body>
-  <!-- 全场贯通的高定画廊光场：白昼冰瓷 ↔ 暗夜哑光博物馆 + 60fps 精密光学点阵 -->
+  <!-- 全场永不中断的高定空间光场：纯净美术馆画廊 + 60fps 全自动光学波阵面 + 实物漫反射 -->
   <div class="gallery-atmosphere" aria-hidden="true">
     <div class="gallery-plinth-horizon">
       <div class="horizon-glint"></div>
@@ -24,13 +24,12 @@
     <canvas class="gallery-field-canvas" id="fieldCanvas"></canvas>
   </div>
 
-  <!-- 极简固定顶栏 -->
+  <!-- 极简固定顶栏（点击与滚轮翻幕实时联动） -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <button class="brand" type="button" data-chapter-target="flagship" aria-label="回到作品集首屏">
+      <button class="brand" type="button" data-chapter-target="works" aria-label="回到造物桌首屏">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">ZHANG YU</span>
-        <span class="brand-role">AI PM · 2027</span>
       </button>
 
       <div class="header-right">
@@ -41,9 +40,8 @@
         </button>
 
         <nav class="site-nav" aria-label="章节导航">
-          <button class="nav-link is-active" type="button" data-chapter-target="flagship">核心实战</button>
-          <button class="nav-link" type="button" data-chapter-target="maker">造物实验</button>
-          <button class="nav-link" type="button" data-chapter-target="practice">方法实践</button>
+          <button class="nav-link is-active" type="button" data-chapter-target="works">作品</button>
+          <button class="nav-link" type="button" data-chapter-target="practice">实践</button>
           <button class="nav-link" type="button" data-chapter-target="about">关于</button>
         </nav>
 
@@ -60,361 +58,178 @@
     </div>
   </header>
 
-  <!-- 右侧章节进度轨 -->
+  <!-- 右侧极细电影章节进度轨（提示可滚轮翻幕，亦可直接轻点直达） -->
   <aside class="chapter-rail" aria-label="章节进度">
-    <button class="rail-dot is-active" type="button" data-chapter-target="flagship" aria-label="01 核心实战">
-      <span class="rail-tip">01 核心实战</span>
+    <button class="rail-dot is-active" type="button" data-chapter-target="works" aria-label="第 01 幕：作品">
+      <span class="rail-tip">01 作品</span>
       <span class="rail-bar"></span>
     </button>
-    <button class="rail-dot" type="button" data-chapter-target="maker" aria-label="02 造物实验">
-      <span class="rail-tip">02 造物实验</span>
+    <button class="rail-dot" type="button" data-chapter-target="practice" aria-label="第 02 幕：实践">
+      <span class="rail-tip">02 实践</span>
       <span class="rail-bar"></span>
     </button>
-    <button class="rail-dot" type="button" data-chapter-target="practice" aria-label="03 方法实践">
-      <span class="rail-tip">03 方法实践</span>
-      <span class="rail-bar"></span>
-    </button>
-    <button class="rail-dot" type="button" data-chapter-target="about" aria-label="04 关于">
-      <span class="rail-tip">04 关于</span>
+    <button class="rail-dot" type="button" data-chapter-target="about" aria-label="第 03 幕：关于">
+      <span class="rail-tip">03 关于</span>
       <span class="rail-bar"></span>
     </button>
   </aside>
 
+  <!-- 连续三幕整屏磁吸舞台：直接滚轮/触控板丝滑翻幕，全站共享同一套活光场 -->
   <main class="chapters-stream" id="chaptersStream">
-    <!-- ==================== 第 01 幕：6 秒定位首屏 + 4 大 AI PM 旗舰实战 ==================== -->
-    <section class="chapter-section chapter-flagship is-in-view" id="chapter-flagship" data-chapter="flagship" aria-label="AI 产品经理核心实战案例">
-      <div class="chapter-inner chapter-inner--flagship">
-        <!-- 紧凑高密度 6 秒定位头 -->
-        <header class="hero-header">
-          <div class="hero-copy">
-            <div class="hero-eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span>AI PRODUCT MANAGER</span>
-              <span class="eyebrow-slash">/</span>
-              <span>AGENT &amp; APPLICATION</span>
-              <span class="eyebrow-slash">/</span>
-              <span>2027 届 · 杭州 &amp; 上海</span>
-            </div>
-            <h1 class="hero-title">
-              <span class="hero-title-owner">张誉的</span><span class="hero-title-main">造物桌</span>
-            </h1>
-            <p class="hero-subtitle">
-              把复杂 AI 工作流，收成<strong>稳定、可验收、能上手</strong>的真实产品。
-            </p>
+    <!-- ==================== 第 01 幕：造物桌作品（3 × 2 饱满大尺度实体微缩托盘） ==================== -->
+    <section class="chapter-section chapter-works is-in-view" id="chapter-works" data-chapter="works" aria-label="独立产品造物桌">
+      <div class="chapter-inner chapter-inner--works">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>AI PRODUCT</span>
+            <span class="eyebrow-slash" aria-hidden="true">/</span>
+            <span>HANGZHOU</span>
+            <span class="eyebrow-slash" aria-hidden="true">/</span>
+            <span>2026</span>
+            <span class="eyebrow-rule eyebrow-rule--right" aria-hidden="true"></span>
           </div>
-
-          <div class="hero-aside">
-            <div class="hero-proof-strip" aria-label="核心履历锚点">
-              <div class="proof-pill">
-                <strong>4 项</strong>
-                <span>商业与 Agent 实战</span>
-              </div>
-              <div class="proof-pill">
-                <strong>v1.1.0</strong>
-                <span>开源 Codex Skill</span>
-              </div>
-              <div class="proof-pill">
-                <strong>4 件</strong>
-                <span>0→1 独立造物</span>
-              </div>
-            </div>
-            <div class="hero-cta-group">
-              <button class="pill-link pill-link--dark" type="button" data-work="yiyao-workbench">
-                现场试玩规则质检台 →
-              </button>
-              <button class="pill-link" type="button" data-chapter-target="about">
-                联系我 / 索取简历
-              </button>
-            </div>
+          <h1 class="hero-title">
+            <span class="hero-title-owner">张誉的</span><span class="hero-title-main">造物桌</span><sup class="hero-title-index" aria-hidden="true">06</sup>
+          </h1>
+          <div class="hero-divider" aria-hidden="true">
+            <span class="hero-divider-line"></span>
+            <span class="hero-divider-mark"></span>
+            <span class="hero-divider-line hero-divider-line--right"></span>
           </div>
-        </header>
-
-        <!-- 2 × 2 AI PM 核心实战旗舰卡片阵 -->
-        <div class="flagship-grid" id="flagshipGrid" aria-label="四大核心 AI 产品与工程案例">
-          <!-- CASE 01: 旅游营销工作台 -->
-          <article
-            class="flagship-card"
-            data-work="travel-workbench"
-            data-index="01"
-            data-spill="rgba(34, 68, 128, 0.17)"
-            data-spill-dark="rgba(72, 124, 212, 0.25)"
-            data-accent="#2B5288"
-            tabindex="0"
-            role="button"
-            aria-label="查看案例 01：旅游营销工作台"
-          >
-            <div class="fc-visual fc-visual--light">
-              <img src="./media/travel-materials.jpg" alt="旅游营销工作台桌面端物料库真实界面" loading="eager" />
-              <span class="fc-badge">商业付费产品 · v0.10.2</span>
-              <span class="fc-proof-tag">实机界面 + Bad Case 拆解</span>
-            </div>
-            <div class="fc-body">
-              <div class="fc-meta-row">
-                <span class="fc-index">CASE 01</span>
-                <span class="fc-role">模板拆解 · 规则 · Skill · 验收</span>
-              </div>
-              <h2 class="fc-title">旅游营销工作台 · 公众号一键出长图</h2>
-              <p class="fc-desc">
-                拆分“AI 创意层”与“确定性保真层”，用连续底图拼接、绿幕贴实拍与纯白块贴真二维码攻克 AI 乱改素材痛点，前置 1 分 51 秒冲突追问拦截幻觉。
-              </p>
-              <div class="fc-footer">
-                <div class="fc-kpis">
-                  <span>9 套图文/长图模板</span>
-                  <span>Human-in-the-loop 核验</span>
-                </div>
-                <span class="fc-arrow">看实证案例 →</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- CASE 02: 亦垚创作工作台（内嵌可交互规则质检台） -->
-          <article
-            class="flagship-card"
-            data-work="yiyao-workbench"
-            data-index="02"
-            data-spill="rgba(16, 138, 120, 0.16)"
-            data-spill-dark="rgba(20, 184, 166, 0.24)"
-            data-accent="#0F766E"
-            tabindex="0"
-            role="button"
-            aria-label="查看案例 02：亦垚创作工作台并现场试玩规则质检台"
-          >
-            <div class="fc-visual fc-visual--sandbox">
-              <div class="sandbox-preview-card" aria-hidden="true">
-                <div class="sp-top">
-                  <span class="sp-dot sp-dot--red"></span>
-                  <span class="sp-dot sp-dot--amber"></span>
-                  <span class="sp-dot sp-dot--green"></span>
-                  <span class="sp-title">check-script · Live Eval Sandbox</span>
-                  <span class="sp-live-chip">● 可交互实测</span>
-                </div>
-                <div class="sp-code">
-                  <div class="sp-line"><span class="sp-tag sp-tag--block">BLOCK</span> 命中 <mark>保姆级</mark> / <mark>赋能</mark> / <mark>全链路</mark> 等 AI 毒词</div>
-                  <div class="sp-line"><span class="sp-tag sp-tag--block">XHS</span> 小红书拦截第三方全称 · 抖音端自动放行</div>
-                  <div class="sp-line"><span class="sp-tag sp-tag--warn">WARN</span> 超过 18 字长气口自动按呼吸节奏断句</div>
-                  <div class="sp-line sp-line--pass"><span class="sp-tag sp-tag--pass">PASS</span> 一键规则初修回填：8 分 BLOCK → 100 分 PASS</div>
-                </div>
-              </div>
-              <span class="fc-badge">AIGC 质检流水线</span>
-              <span class="fc-proof-tag fc-proof-tag--live">⚡ 点开可现场试玩引擎</span>
-            </div>
-            <div class="fc-body">
-              <div class="fc-meta-row">
-                <span class="fc-index">CASE 02</span>
-                <span class="fc-role">产品设计 · Eval 门禁搭建</span>
-              </div>
-              <h2 class="fc-title">亦垚创作工作台 · 规则 + 模型双层质检</h2>
-              <p class="fc-desc">
-                基于 380+ 高赞样本跑通 12 期实拍成片；把主观“去 AI 味 / 防限流”拆成 55 条毒词、18 字气口、3-gram 查重、跨平台规则硬检与独立盲审门禁。
-              </p>
-              <div class="fc-footer">
-                <div class="fc-kpis">
-                  <span>380+ 样本 · 12 期成片</span>
-                  <span>双端一鱼两吃分装</span>
-                </div>
-                <span class="fc-arrow">打开实测沙盒 →</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- CASE 03: 新岛官网 V2.2 -> V4.0 架构重构 -->
-          <article
-            class="flagship-card"
-            data-work="website-v4"
-            data-index="03"
-            data-spill="rgba(234, 88, 12, 0.16)"
-            data-spill-dark="rgba(249, 115, 22, 0.24)"
-            data-accent="#EA580C"
-            tabindex="0"
-            role="button"
-            aria-label="查看案例 03：官网 V2.2 到 V4.0 架构重构"
-          >
-            <div class="fc-visual fc-visual--dark">
-              <img src="./media/site-v4-hero.jpg" alt="官网 V4.0 旗舰主站与独立社区双区原型界面" loading="eager" />
-              <span class="fc-badge">PRD + 双端可交互原型</span>
-              <span class="fc-proof-tag">V2.2 现网 vs V4.0 架构对照</span>
-            </div>
-            <div class="fc-body">
-              <div class="fc-meta-row">
-                <span class="fc-index">CASE 03</span>
-                <span class="fc-role">现网诊断 · IA 重构 · 产研评审</span>
-              </div>
-              <h2 class="fc-title">AI 品牌官网 V2.2→V4.0 架构重构</h2>
-              <p class="fc-desc">
-                走查 PC/移动现网定位 6 项核心卡点（5 屏仅 260 字、3–4s 空动画、B/C 混流与 307 拦截），定案「旗舰主站 + 独立社区子区」，交付完整 PRD 与 11 条 QA 签收表。
-              </p>
-              <div class="fc-footer">
-                <div class="fc-kpis">
-                  <span>6 项现网卡点归因</span>
-                  <span>11 条 QA 签收标准</span>
-                </div>
-                <span class="fc-arrow">看改版对照 →</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- CASE 04: Theme Cursor 开源 Skill -->
-          <article
-            class="flagship-card"
-            data-work="theme-cursor"
-            data-index="04"
-            data-spill="rgba(37, 99, 235, 0.17)"
-            data-spill-dark="rgba(59, 130, 246, 0.25)"
-            data-accent="#2563EB"
-            tabindex="0"
-            role="button"
-            aria-label="查看案例 04：Theme Cursor 开源 Codex Skill"
-          >
-            <div class="fc-visual fc-visual--light">
-              <img src="./media/theme-cursor-lol.jpg" alt="Theme Cursor 英雄联盟 12 角色动作体系与开源 Skill" loading="eager" />
-              <span class="fc-badge">GitHub v1.1.0 开源</span>
-              <span class="fc-proof-tag">1080p 视频 + 试戴真光标</span>
-            </div>
-            <div class="fc-body">
-              <div class="fc-meta-row">
-                <span class="fc-index">CASE 04</span>
-                <span class="fc-role">开源作者 · Agent Skill 工程化</span>
-              </div>
-              <h2 class="fc-title">Theme Cursor · 游戏光标主题与开源 Skill</h2>
-              <p class="fc-desc">
-                设计“成品包 + 一句话自制任意 IP”双路径，封装 `$theme-cursor` Codex Skill 串联动作拆解、四档 Retina 切图、热点标定与一键快照恢复。
-              </p>
-              <div class="fc-footer">
-                <div class="fc-kpis">
-                  <span>4 套主题 · 48 动作图</span>
-                  <span>8 项回归全绿</span>
-                </div>
-                <span class="fc-arrow">看视频 &amp; 试戴 →</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 第 02 幕：独立造物实验桌（保留造物桌灵魂 · 4 枚实体托盘清晰陈列） ==================== -->
-    <section class="chapter-section chapter-maker" id="chapter-maker" data-chapter="maker" aria-label="独立造物实验桌">
-      <div class="chapter-inner chapter-inner--maker">
-        <div class="section-header-bar">
-          <div>
-            <span class="section-kicker">02 / MAKER DESK · 0→1 独立产品实验</span>
-            <h2 class="section-heading">好玩的念头，自己做成能上手的成品。</h2>
-          </div>
-          <p class="section-subnote">
-            这 4 件作品来自日常真实不便与审美实验，覆盖浏览器扩展、确定性算法工具、公网 PWA 与 Three.js 交互叙事。点开任意一件可查看完整决策与真机画面。
+          <p class="hero-subtitle">
+            <span>把好玩的念头</span><span class="hero-sub-dash" aria-hidden="true"></span><span>变成<em class="hero-sub-em">能上手</em>的真实产品</span>
           </p>
         </div>
 
-        <div class="maker-grid" id="traysStage" aria-label="四件独立造物产品">
+        <!-- 饱满大气的 3 × 2 六枚实体托盘核心陈列区 -->
+        <div class="trays-grid" id="traysStage" aria-label="六件独立落地产品">
           <button
-            class="maker-card tray-item"
+            class="tray-item"
             type="button"
             data-work="moots"
-            data-index="05"
-            data-spill="rgba(139, 92, 246, 0.18)"
-            data-spill-dark="rgba(139, 92, 246, 0.26)"
+            data-index="01"
+            data-spill="rgba(139, 92, 246, 0.20)"
+            data-spill-dark="rgba(139, 92, 246, 0.28)"
             data-accent="#7C5CFF"
-            aria-label="查看独立作品 05 Moots"
+            aria-label="查看作品 01 Moots"
           >
-            <div class="maker-tray-stage">
-              <div class="tray-tilt">
-                <div class="tray-glow" aria-hidden="true"></div>
-                <img class="tray-photo" src="./media/trays/tray-01-moots.png" alt="05 Moots X 互关标注扩展" width="380" height="250" loading="lazy" />
-              </div>
+            <div class="tray-tilt">
+              <div class="tray-glow" aria-hidden="true"></div>
+              <img class="tray-photo" src="./media/trays/tray-01-moots.png" alt="01 Moots X 互关标注扩展实体托盘" width="380" height="250" />
             </div>
-            <div class="maker-card-meta">
-              <div class="maker-card-top">
-                <span class="maker-idx">05</span>
-                <h3>Moots</h3>
-                <span class="maker-tag">扩展 v2.1</span>
-              </div>
-              <p>X 时间线轻标注互关扩展，100% 被动读流、0 额外请求与 Shadow DOM 隔离。</p>
-            </div>
+            <span class="tray-pill">
+              <i class="tray-pill-dot" style="--dot:#7C5CFF"></i>
+              <span>X 互关标注扩展</span>
+            </span>
           </button>
 
           <button
-            class="maker-card tray-item"
+            class="tray-item"
             type="button"
             data-work="pindou"
-            data-index="06"
-            data-spill="rgba(249, 115, 22, 0.18)"
-            data-spill-dark="rgba(249, 115, 22, 0.25)"
+            data-index="02"
+            data-spill="rgba(249, 115, 22, 0.19)"
+            data-spill-dark="rgba(249, 115, 22, 0.26)"
             data-accent="#F26B21"
-            aria-label="查看独立作品 06 一格一豆"
+            aria-label="查看作品 02 一格一豆"
           >
-            <div class="maker-tray-stage">
-              <div class="tray-tilt">
-                <div class="tray-glow" aria-hidden="true"></div>
-                <img class="tray-photo" src="./media/trays/tray-02-pindou.png" alt="06 一格一豆拼豆图纸工具" width="380" height="250" loading="lazy" />
-              </div>
+            <div class="tray-tilt">
+              <div class="tray-glow" aria-hidden="true"></div>
+              <img class="tray-photo" src="./media/trays/tray-02-pindou.png" alt="02 一格一豆拼豆图纸工具实体托盘" width="380" height="250" />
             </div>
-            <div class="maker-card-meta">
-              <div class="maker-card-top">
-                <span class="maker-idx">06</span>
-                <h3>一格一豆</h3>
-                <span class="maker-tag">0 大模型</span>
-              </div>
-              <p>纯浏览器 Oklab 感知色域转拼豆图纸，173 种实色匹配，克制拒绝滥用 AI。</p>
-            </div>
+            <span class="tray-pill">
+              <i class="tray-pill-dot" style="--dot:#F26B21"></i>
+              <span>Oklab 拼豆图纸工具</span>
+            </span>
           </button>
 
           <button
-            class="maker-card tray-item"
+            class="tray-item"
+            type="button"
+            data-work="theme-cursor"
+            data-index="03"
+            data-spill="rgba(37, 99, 235, 0.19)"
+            data-spill-dark="rgba(59, 130, 246, 0.28)"
+            data-accent="#2563EB"
+            aria-label="查看作品 03 Theme Cursor"
+          >
+            <div class="tray-tilt">
+              <div class="tray-glow" aria-hidden="true"></div>
+              <img class="tray-photo" src="./media/trays/tray-03-cursor.png" alt="03 Theme Cursor 游戏鼠标主题与开源 Skill 实体托盘" width="380" height="250" />
+            </div>
+            <span class="tray-pill">
+              <i class="tray-pill-dot" style="--dot:#2563EB"></i>
+              <span>开源 Skill · 可试戴真光标</span>
+            </span>
+          </button>
+
+          <button
+            class="tray-item"
             type="button"
             data-work="life-game"
-            data-index="07"
-            data-spill="rgba(16, 138, 120, 0.18)"
-            data-spill-dark="rgba(20, 184, 166, 0.25)"
+            data-index="04"
+            data-spill="rgba(16, 138, 120, 0.19)"
+            data-spill-dark="rgba(20, 184, 166, 0.26)"
             data-accent="#148676"
-            aria-label="查看独立作品 07 Life/Game"
+            aria-label="查看作品 04 Life/Game"
           >
-            <div class="maker-tray-stage">
-              <div class="tray-tilt">
-                <div class="tray-glow" aria-hidden="true"></div>
-                <img class="tray-photo" src="./media/trays/tray-04-lifegame.png" alt="07 Life/Game 水墨游戏化人生管理" width="380" height="250" loading="lazy" />
-              </div>
+            <div class="tray-tilt">
+              <div class="tray-glow" aria-hidden="true"></div>
+              <img class="tray-photo" src="./media/trays/tray-04-lifegame.png" alt="04 Life/Game 水墨游戏化人生管理实体托盘" width="380" height="250" />
             </div>
-            <div class="maker-card-meta">
-              <div class="maker-card-top">
-                <span class="maker-idx">07</span>
-                <h3>Life/Game</h3>
-                <span class="maker-tag">公网在线</span>
-              </div>
-              <p>水墨策略风游戏化人生管理 PWA，离线优先 + 云增量同步，46 项单测护航。</p>
-            </div>
+            <span class="tray-pill">
+              <i class="tray-pill-dot" style="--dot:#148676"></i>
+              <span>水墨 PWA · 已上线公网</span>
+            </span>
           </button>
 
           <button
-            class="maker-card tray-item"
+            class="tray-item"
             type="button"
             data-work="yunnan-darkroom"
-            data-index="08"
+            data-index="05"
             data-spill="rgba(185, 45, 58, 0.18)"
-            data-spill-dark="rgba(220, 62, 74, 0.25)"
+            data-spill-dark="rgba(220, 62, 74, 0.26)"
             data-accent="#B8323E"
-            aria-label="查看独立作品 08 云南电子负片"
+            aria-label="查看作品 05 云南电子负片"
           >
-            <div class="maker-tray-stage">
-              <div class="tray-tilt">
-                <div class="tray-glow" aria-hidden="true"></div>
-                <img class="tray-photo" src="./media/trays/tray-05-yunnan.png" alt="08 云南电子负片红光暗房相册" width="380" height="250" loading="lazy" />
-              </div>
+            <div class="tray-tilt">
+              <div class="tray-glow" aria-hidden="true"></div>
+              <img class="tray-photo" src="./media/trays/tray-05-yunnan.png" alt="05 云南电子负片红光暗房交互相册实体托盘" width="380" height="250" />
             </div>
-            <div class="maker-card-meta">
-              <div class="maker-card-top">
-                <span class="maker-idx">08</span>
-                <h3>云南电子负片</h3>
-                <span class="maker-tag">Three.js</span>
-              </div>
-              <p>红光暗房 7 幕胶片显影交互实验，带物理阻尼、接触印相圈选与晾绳翻面批注。</p>
+            <span class="tray-pill">
+              <i class="tray-pill-dot" style="--dot:#B8323E"></i>
+              <span>红光暗房 Three.js 实验</span>
+            </span>
+          </button>
+
+          <button
+            class="tray-item"
+            type="button"
+            data-work="travel-workbench"
+            data-index="06"
+            data-spill="rgba(34, 68, 128, 0.19)"
+            data-spill-dark="rgba(72, 124, 212, 0.28)"
+            data-accent="#2B5288"
+            aria-label="查看作品 06 旅游营销工作台"
+          >
+            <div class="tray-tilt">
+              <div class="tray-glow" aria-hidden="true"></div>
+              <img class="tray-photo" src="./media/trays/tray-06-travel.png" alt="06 旅游营销工作台商业 AI 营销产品实体托盘" width="380" height="250" />
             </div>
+            <span class="tray-pill">
+              <i class="tray-pill-dot" style="--dot:#2B5288"></i>
+              <span>文旅 AI 营销工作台 · v0.10.2</span>
+            </span>
           </button>
         </div>
 
-        <!-- 趣味互动彩蛋 Dock：现场试戴 Theme Cursor 4 套真实游戏光标 -->
-        <div class="maker-dock-bar">
+        <!-- 首屏底部秩序锚点：悬浮光标 Dock + 丝滑下滚引子（彻底消灭大块空留白） -->
+        <div class="works-bottom-bar">
           <div class="cursor-dock" role="group" aria-label="快捷试戴真实游戏鼠标光标">
-            <span class="dock-label">彩蛋 · 试戴真光标</span>
+            <span class="dock-label">试戴真光标</span>
             <span class="dock-divider" aria-hidden="true"></span>
             <button class="dock-icon-btn" type="button" data-cursor-theme="league-of-legends" title="试戴英雄联盟真实光标">
               <img src="./media/cursors/league-of-legends-arrow.png" alt="英雄联盟" width="18" height="18" />
@@ -432,111 +247,127 @@
               <img src="./media/cursors/honor-of-kings-arrow.png" alt="王者荣耀" width="18" height="18" />
               <span>王者</span>
             </button>
-            <button class="dock-icon-btn dock-icon-btn--reset is-selected" type="button" data-cursor-theme="default" title="恢复造物桌指针">
+            <button class="dock-icon-btn dock-icon-btn--reset is-selected" type="button" data-cursor-theme="default" title="使用造物桌专属精工指针">
               <img src="./media/cursors/desk-light-2x.png" alt="" width="16" height="16" />
-              <span>默认指针</span>
+              <span>造物桌指针</span>
             </button>
           </div>
+
+          <button class="next-chapter-cue" type="button" data-chapter-target="practice">
+            <span>向下滚动 · 业务实践</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第 03 幕：高频工作流 Skill 与 AI PM 产品原则 ==================== -->
-    <section class="chapter-section chapter-practice" id="chapter-practice" data-chapter="practice" aria-label="工作流沉淀与产品原则">
+        <!-- ==================== 第 02 幕：实践（精简 2 项不与首屏重复，大留白瑞士双栏） ==================== -->
+    <section class="chapter-section chapter-practice" id="chapter-practice" data-chapter="practice" aria-label="更多真实业务实践与工作流">
       <div class="chapter-inner chapter-inner--practice">
-        <div class="section-header-bar">
-          <div>
-            <span class="section-kicker">03 / PRINCIPLES &amp; WORKFLOWS</span>
-            <h2 class="section-heading">三条经真项目验证的 AI 产品原则。</h2>
-          </div>
-          <p class="section-subnote">
-            不讲空泛模型概念，每一条判断背后都对应真实交付过的产品、规则脚本与团队交接记录。
-          </p>
-        </div>
-
-        <div class="principles-grid">
-          <article class="principle-card">
-            <span class="principle-num">01</span>
-            <h3>先区分确定性计算与生成式 AI</h3>
-            <p>
-              能用算法稳算的绝不硬塞大模型。做《一格一豆》坚持纯前端 Oklab 匹配；做《旅游营销工作台》把实拍图与二维码从 AI 生图里剥离，用确定性脚本原样贴回。
+        <div class="practice-layout">
+          <div class="practice-intro">
+            <span class="section-kicker">02 / PRACTICE &amp; WORKFLOWS</span>
+            <h2 class="practice-heading">把复杂流程，<br />收成稳定产品。</h2>
+            <p class="practice-lead">
+              除了桌上这 6 件产品，在真实团队协作里我也习惯从体验走查和 Skill 工程化切入，把重复消耗收敛为可交付、可交接的标准方案。
             </p>
-            <div class="principle-anchors">
-              <button type="button" class="anchor-chip" data-work="travel-workbench">旅游工作台 →</button>
-              <button type="button" class="anchor-chip" data-work="pindou">一格一豆 →</button>
-            </div>
-          </article>
 
-          <article class="principle-card">
-            <span class="principle-num">02</span>
-            <h3>用规则硬检 + 人类介入兜底幻觉</h3>
-            <p>
-              把主观“好用/像人话”翻译成可执行的门禁。《亦垚工作台》用规则脚本先拦毒词、长气口与平台禁词再过盲审；《旅游工作台》遇到日期冲突先暂停追问再出图。
-            </p>
-            <div class="principle-anchors">
-              <button type="button" class="anchor-chip" data-work="yiyao-workbench">试玩质检台 →</button>
-              <button type="button" class="anchor-chip" data-work="travel-workbench">看冲突拦截 →</button>
-            </div>
-          </article>
-
-          <article class="principle-card">
-            <span class="principle-num">03</span>
-            <h3>把高频动作沉淀成可交接的 Skill</h3>
-            <p>
-              跑通一次不算本事，别人照着也能稳定复现才算交付。把「每日风向」（稳更 83 期）封装成 15–20 分钟可交接 Skill，为《Theme Cursor》补齐 8 项回归测试与快照恢复。
-            </p>
-            <div class="principle-anchors">
-              <button type="button" class="anchor-chip" data-work="theme-cursor">Theme Cursor →</button>
-              <button type="button" class="anchor-chip" data-work="website-v4">11 条 QA 签收 →</button>
-            </div>
-          </article>
-        </div>
-
-        <!-- 团队高频业务 Agent Skill 补充档案 -->
-        <div class="workflows-panel">
-          <div class="workflows-head">
-            <span class="workflows-label">TEAM AGENT SKILLS · 团队内已交接复用的高频业务自动化</span>
-          </div>
-          <div class="workflows-grid">
-            <div class="workflow-item">
-              <div class="workflow-top">
-                <h4>「每日风向」情报采编与排版 Skill</h4>
-                <span class="workflow-metric">稳更第 83 期 · 15–20 分钟/期</span>
+            <div class="practice-metrics" aria-label="核心实践锚点">
+              <div class="metric-item">
+                <span class="metric-val">v4.0</span>
+                <span class="metric-label">双端官网重构</span>
               </div>
-              <p>串联一手信源原文核验、去 AI 味复审、高清长图排版与飞书合集自动写入，已完成标准化文档沉淀并顺利交接同事日常复用。</p>
-            </div>
-            <div class="workflow-item">
-              <div class="workflow-top">
-                <h4>三平台查单与经营对账 Skill</h4>
-                <span class="workflow-metric">微信小店 / 小鹅通 / 知识星球</span>
+              <div class="metric-item">
+                <span class="metric-val">83 期</span>
+                <span class="metric-label">Skill 稳更复用</span>
               </div>
-              <p>面向 1,000+ 付费与近万免费社群，自动核查三平台实时订单漏记与口径差异，替代重复人工核账并服务 10 月实战营发售关单。</p>
+              <div class="metric-item">
+                <span class="metric-val">11 条</span>
+                <span class="metric-label">QA 验收标准</span>
+              </div>
             </div>
+          </div>
+
+          <div class="editorial-list" id="practiceAccordion">
+            <article class="editorial-row is-open" data-practice-row>
+              <button class="editorial-trigger" type="button" aria-expanded="true">
+                <span class="row-idx">01</span>
+                <div class="row-main">
+                  <h3>AI 教育品牌官网 V4.0 架构重构</h3>
+                  <span class="row-role">产品策划 · 双端走查、PRD 与可交互原型交付</span>
+                </div>
+                <span class="row-toggle-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="editorial-detail">
+                <div class="editorial-detail-inner">
+                  <p>
+                    完整走查 PC（1440×900）与移动端（390×844）现网，定位首屏信息断层、3–4 秒空动画与 B/C 线索混流等 <strong>6 项核心卡点</strong>；对标 Linear、Dify 等标杆确立<strong>「旗舰主站 + 独立社区子区」</strong>架构，独立产出完整 PRD、双端可交互 HTML 原型、接口字段约定与 11 条 QA 签收表。
+                  </p>
+                  <div class="editorial-meta-row">
+                    <div class="editorial-tags">
+                      <span>6 项现网卡点归因</span>
+                      <span>双端可交互原型</span>
+                      <span>11 条 QA 签收标准</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="editorial-row" data-practice-row>
+              <button class="editorial-trigger" type="button" aria-expanded="false">
+                <span class="row-idx">02</span>
+                <div class="row-main">
+                  <h3>高频业务 Agent Skill 自动化体系</h3>
+                  <span class="row-role">工作流工程化 · 团队交接复用</span>
+                </div>
+                <span class="row-toggle-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="editorial-detail">
+                <div class="editorial-detail-inner">
+                  <p>
+                    将工作日「每日风向」（稳更至第 <strong>83 期</strong>）封装为含原文核验、去 AI 味复审、长图排版与飞书写入的稳定 Skill（单期稳控 <strong>15–20 分钟</strong>并顺利交接同事）；同步落地微信小店、小鹅通与知识星球三平台查单对账 Skill 替代人工核账。
+                  </p>
+                  <div class="editorial-meta-row">
+                    <div class="editorial-tags">
+                      <span>每日风向第 83 期</span>
+                      <span>单期 15–20 分钟</span>
+                      <span>三平台自动对账</span>
+                    </div>
+                    <div class="editorial-actions">
+                      <button class="inline-ghost-btn" type="button" data-work="travel-workbench">看旅游营销工作台 →</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第 04 幕：关于与快捷联系收口 ==================== -->
+    <!-- ==================== 第 03 幕：关于（高定悬浮磨砂藏品名片 + 优雅回顶收尾） ==================== -->
     <section class="chapter-section chapter-about" id="chapter-about" data-chapter="about" aria-label="关于张誉与联系方式">
       <div class="chapter-inner chapter-inner--about">
         <div class="monolith-card">
           <div class="monolith-left">
-            <span class="section-kicker">04 / ABOUT · 2027 届</span>
-            <h2 class="monolith-heading">懂业务痛点，能立审美标准，<br />也能亲手跑通 Agent 闭环。</h2>
+            <span class="section-kicker">03 / ABOUT · 2027 届</span>
+            <h2 class="monolith-heading">先立住审美与体验，<br />再用工程把产品做出来。</h2>
             <p class="monolith-text">
-              我是张誉，浙江工商大学电子商务专业 2027 届本科生，现居杭州，目前在 <strong>新岛 AI</strong> 担任 AI 产品与运营实习生，正在寻找 <strong>AI 产品经理（Agent / 应用方向）</strong> 实习与校招机会。
+              我是张誉，浙江工商大学 2027 届本科生，现居杭州，正在寻找 <strong>AI 产品经理（Agent / 应用方向）</strong> 的实习与校招机会。
             </p>
             <p class="monolith-text">
-              页面展示的全部商业项目、原型截图、演示视频与交互质检引擎均来自本人真实参与或独立落地的项目。如需完整单页 PDF 简历或深度 PRD/Demo 原件，欢迎直接邮件联系。
+              造物桌上摆的 6 件作品都是遇到真实不便或好玩念头后，自己从 0 到 1 定义、立住视觉标准、写代码并真机跑通的成品。做 AI 产品我坚持两件事：<strong>该用确定性算法绝不滥用大模型，能沉淀成 Skill 与自动验收的流程绝不人工硬扛。</strong>
             </p>
           </div>
 
           <div class="monolith-right">
             <dl class="about-facts">
               <div class="fact-row">
-                <dt>求职意向</dt>
-                <dd>AI 产品经理（Agent / 应用方向）</dd>
+                <dt>求职方向</dt>
+                <dd>AI 产品经理（Agent / 应用）</dd>
               </div>
               <div class="fact-row">
                 <dt>教育背景</dt>
@@ -544,7 +375,7 @@
               </div>
               <div class="fact-row">
                 <dt>城市与到岗</dt>
-                <dd>杭州首选（上海亦可）· 每周 4–5 天（3–6 个月）</dd>
+                <dd>杭州首选（上海亦可）· 每周 4–5 天</dd>
               </div>
               <div class="fact-row">
                 <dt>联系邮箱</dt>
@@ -556,80 +387,88 @@
             </dl>
 
             <div class="about-links">
-              <a class="pill-link pill-link--dark" href="mailto:3538209774@qq.com?subject=%E5%BC%A0%E8%AA%89%20-%20AI%20%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E7%AE%80%E5%8E%86%E4%B8%8E%E9%9D%A2%E8%AF%95%E6%B2%9F%E9%80%9A">
-                发邮件约聊 / 索取简历 ↗
-              </a>
-              <a class="pill-link" href="https://github.com/19012713927zy-beep/theme-cursor" target="_blank" rel="noopener noreferrer">
+              <a class="pill-link pill-link--dark" href="https://github.com/19012713927zy-beep/theme-cursor" target="_blank" rel="noopener noreferrer">
                 GitHub 开源 ↗
               </a>
               <a class="pill-link" href="https://life-game-7bf81c77.web.app/" target="_blank" rel="noopener noreferrer">
-                Life/Game 线上版 ↗
+                体验 Life/Game ↗
               </a>
             </div>
           </div>
         </div>
 
         <footer class="about-footer">
-          <span>© 2026 张誉的造物桌 · 全部实机截图、视频与交互规则均来自真实落地项目（隐私与内部数据已脱敏）</span>
-          <button class="back-top-btn" type="button" data-chapter-target="flagship">
-            ↑ 回到顶部
+          <span>© 2026 张誉的造物桌 · 全部截图、视频与链接均来自真实落地项目</span>
+          <button class="back-top-btn" type="button" data-chapter-target="works">
+            ↑ 回到造物桌
           </button>
         </footer>
       </div>
     </section>
   </main>
 
-  <!-- 全高沉浸式产品实证案例志（Editorial Evidence Sheet · 一案一策专属实证引擎） -->
+  <!-- 全场左下/右下瑞士建筑微坐标注记（仅大屏呈现） -->
+  <div class="desk-corner-meta desk-corner-meta--left" aria-hidden="true">
+    <span>30.27°N 120.15°E</span>
+    <span class="meta-sep">/</span>
+    <span>STUDIO DESK</span>
+  </div>
+  <div class="desk-corner-meta desk-corner-meta--right" aria-hidden="true">
+    <span id="viewIndexMeta">01 / 03 · TRAY 01—06</span>
+    <span class="meta-sep">/</span>
+    <span id="liveCoordsMeta">INTERACTIVE</span>
+  </div>
+
+  <!-- 全高沉浸式高定案例志（Editorial Case Study Sheet） -->
   <div class="sheet-backdrop" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="sheet-shell" id="sheetShell">
+      <!-- 吸顶极简毛玻璃顶栏 -->
       <header class="sheet-topbar">
-        <button class="sheet-back-btn" id="modalCloseBtn" type="button" aria-label="返回作品集" title="返回 (Esc)">
+        <button class="sheet-back-btn" id="modalCloseBtn" type="button" aria-label="返回造物桌" title="返回 (Esc)">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M10.5 3.5L6 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span>返回列表</span>
+          <span>返回造物桌</span>
         </button>
 
         <div class="sheet-topbar-mid">
           <span class="sheet-index-badge" id="modalIndex">01</span>
-          <span class="sheet-mini-title" id="modalMiniTitle">旅游营销工作台</span>
+          <span class="sheet-mini-title" id="modalMiniTitle">Moots</span>
           <span class="sheet-mini-sep" aria-hidden="true">/</span>
-          <span class="sheet-mini-cat" id="modalCategory">商业 AI 产品</span>
+          <span class="sheet-mini-cat" id="modalCategory">浏览器扩展</span>
         </div>
 
         <div class="sheet-controls">
-          <button class="sheet-nav-btn" id="modalPrevBtn" type="button" aria-label="上一个案例" title="上一个案例 (←)">←</button>
-          <button class="sheet-nav-btn" id="modalNextBtn" type="button" aria-label="下一个案例" title="下一个案例 (→)">→</button>
+          <button class="sheet-nav-btn" id="modalPrevBtn" type="button" aria-label="上一个作品" title="上一个作品 (←)">←</button>
+          <button class="sheet-nav-btn" id="modalNextBtn" type="button" aria-label="下一个作品" title="下一个作品 (→)">→</button>
         </div>
       </header>
 
+      <!-- 可顺滑滚动的杂志级深度案例正文 -->
       <div class="sheet-scroll" id="sheetScroll">
         <div class="sheet-content">
-          <!-- ① 卷首概览 + 4 格指标带 -->
+          <!-- ① 卷首概览 + 实体托盘呼应 + 4 格硬核指标带 -->
           <section class="case-hero">
             <div class="case-hero-main">
               <div class="case-hero-text">
                 <div class="case-kicker-row">
                   <span class="case-kicker" id="modalKicker">CASE 01 · 2026.10</span>
-                  <span class="case-status-chip" id="modalStatus">商业付费产品</span>
+                  <span class="case-status-chip" id="modalStatus">已落地</span>
                 </div>
-                <h2 class="case-title" id="modalTitle">旅游营销工作台</h2>
-                <p class="case-tagline" id="modalTagline"></p>
+                <h2 class="case-title" id="modalTitle">Moots</h2>
+                <p class="case-tagline" id="modalTagline">刷到谁，就知道是否互关。</p>
                 <div class="case-cta-row" id="modalCtaRow"></div>
               </div>
-              <div class="case-tray-emblem" id="modalTrayWrap" aria-hidden="true">
-                <img id="modalTrayThumb" src="./media/trays/tray-06-travel.png" alt="" />
+              <div class="case-tray-emblem" aria-hidden="true">
+                <img id="modalTrayThumb" src="./media/trays/tray-01-moots.png" alt="" />
               </div>
             </div>
 
             <div class="case-metrics-strip" id="modalMetrics"></div>
           </section>
 
-          <!-- ② 一案一策专属实证模块（动态挂载：规则硬检沙盒 / Bad Case 破局台 / V2.2 vs V4.0 对照矩阵） -->
-          <section class="case-evidence-slot" id="modalEvidenceSlot" hidden></section>
-
-          <!-- ③ 自适应无黑边画廊展台（当案例含实机图/视频时显示） -->
-          <section class="case-gallery" id="modalGallerySection" aria-label="产品实机界面与演示">
+          <!-- ② 自适应无黑边画廊展台 + 策展图注 + 真实缩略图胶片条 -->
+          <section class="case-gallery" aria-label="产品实机界面与演示">
             <div class="gallery-stage-box" id="modalStageBox">
               <div class="gallery-frame" id="modalStageFrame"></div>
             </div>
@@ -648,10 +487,10 @@
             </div>
           </section>
 
-          <!-- ④ 背景痛点 × 产品解法 -->
+          <!-- ③ 背景痛点 × 产品解法（两栏清晰编辑排印） -->
           <section class="case-narrative" id="modalNarrative"></section>
 
-          <!-- ⑤ 核心产品决策与取舍 -->
+          <!-- ④ 核心产品决策与工程取舍（常规做法 → 我的取舍） -->
           <section class="case-block" id="modalDecisionsBlock">
             <div class="case-block-head">
               <span class="case-block-num">03 / KEY DECISIONS</span>
@@ -660,7 +499,7 @@
             <div class="decisions-grid" id="modalDecisions"></div>
           </section>
 
-          <!-- ⑥ 系统工作流 -->
+          <!-- ⑤ 核心实现链路 / 系统工作流 -->
           <section class="case-block" id="modalPipelineBlock">
             <div class="case-block-head">
               <span class="case-block-num">04 / SYSTEM FLOW</span>
@@ -669,16 +508,16 @@
             <div class="pipeline-strip" id="modalPipeline"></div>
           </section>
 
-          <!-- ⑦ 底部「继续看下一件」 -->
+          <!-- ⑥ 底部沉浸式「继续看下一件」衔接卡 -->
           <footer class="case-next-footer">
             <button class="next-case-card" id="modalNextCaseCard" type="button">
               <div class="next-case-left">
                 <span class="next-case-kicker">NEXT CASE · 继续浏览</span>
-                <strong class="next-case-title" id="nextCaseTitle">02 · 亦垚创作工作台</strong>
-                <span class="next-case-sub" id="nextCaseSub"></span>
+                <strong class="next-case-title" id="nextCaseTitle">02 · 一格一豆</strong>
+                <span class="next-case-sub" id="nextCaseSub">把一张图片，变成能照着拼的图纸。</span>
               </div>
               <div class="next-case-right">
-                <img class="next-case-thumb" id="nextCaseThumb" src="" alt="" hidden />
+                <img class="next-case-thumb" id="nextCaseThumb" src="./media/trays/tray-02-pindou.png" alt="" />
                 <span class="next-case-arrow" aria-hidden="true">→</span>
               </div>
             </button>
@@ -695,9 +534,16 @@
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 
-  <!-- 极轻 toast 提示 -->
-  <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
+  <!-- 造物桌精工双切面指针 + 十字光学取景光环（与 Theme Cursor 4 套真游戏光标无缝互斥） -->
+  <div class="optical-cursor" id="opticalCursor" aria-hidden="true">
+    <div class="cursor-ring" id="cursorRing">
+      <span class="ring-ticks" aria-hidden="true"></span>
+      <span class="cursor-ring-dot" id="cursorRingAccent"></span>
+      <span class="cursor-ring-label" id="cursorRingLabel">01 查看</span>
+    </div>
+    <div class="cursor-core" id="cursorCore"></div>
+  </div>
 
-  <script src="./app.js?v=4.1"></script>
+  <script src="./app.js?v=3.3.1"></script>
 </body>
 </html>
