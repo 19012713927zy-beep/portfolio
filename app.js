@@ -326,7 +326,7 @@
     {
       id: "website-v4",
       index: "04",
-      name: "ToB / ToC 商业门面解耦与官网重构（V4.0）",
+      name: "B/C 商业门面解耦 · 官网 V4.0",
       category: "商业转化架构 · PRD · 研发权衡",
       year: "2026.12",
       status: "已进入 UI 与研发评审",
