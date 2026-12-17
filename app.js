@@ -14,139 +14,242 @@
     "honor-of-kings": { label: "王者荣耀", url: "./media/cursors/honor-of-kings-arrow.png", hx: 3, hy: 8 }
   };
 
+  /* 真实规则硬检引擎常量（同步自亦垚创作工作台 ai_cliche_blocklist.json & blocklist.json） */
+  const AI_CLICHE_RULES = [
+    { term: "焚诀", fix: "改法 / 几句话", cat: "中二营销词" },
+    { term: "神器", fix: "好用的工具", cat: "中二营销词" },
+    { term: "王炸", fix: "顺手的组合", cat: "中二营销词" },
+    { term: "闭眼冲", fix: "直接用就行", cat: "中二营销词" },
+    { term: "彻底颠覆", fix: "省事不少", cat: "中二营销词" },
+    { term: "颠覆", fix: "大改 / 省事多了", cat: "中二营销词" },
+    { term: "炸裂", fix: "差挺多", cat: "中二营销词" },
+    { term: "保姆级", fix: "照着抄就能用", cat: "中二营销词" },
+    { term: "狂揽", fix: "很多人都在用", cat: "中二营销词" },
+    { term: "神级", fix: "挺实用", cat: "中二营销词" },
+    { term: "直接起飞", fix: "快不少", cat: "中二营销词" },
+    { term: "秒杀", fix: "比之前快多了", cat: "中二营销词" },
+    { term: "核弹级", fix: "很关键", cat: "中二营销词" },
+    { term: "赋能", fix: "帮上忙", cat: "职场公文黑话" },
+    { term: "抓手", fix: "突破口 / 动作", cat: "职场公文黑话" },
+    { term: "筹码攒实", fix: "把底气攒够", cat: "职场公文黑话" },
+    { term: "攒实", fix: "攒够", cat: "职场公文黑话" },
+    { term: "老板视角", fix: "站在领导角度", cat: "职场公文黑话" },
+    { term: "具体举措", fix: "具体干了啥", cat: "职场公文黑话" },
+    { term: "底层逻辑", fix: "背后的原因", cat: "职场公文黑话" },
+    { term: "降维打击", fix: "拉很大差距", cat: "职场公文黑话" },
+    { term: "颗粒度", fix: "细节", cat: "职场公文黑话" },
+    { term: "心智", fix: "印象 / 想法", cat: "职场公文黑话" },
+    { term: "闭环", fix: "做完 / 搞定", cat: "职场公文黑话" },
+    { term: "方法论", fix: "做法 / 套路", cat: "职场公文黑话" },
+    { term: "生态位", fix: "位置", cat: "职场公文黑话" },
+    { term: "认知升级", fix: "想明白", cat: "职场公文黑话" },
+    { term: "全链路", fix: "一整套流程", cat: "职场公文黑话" },
+    { term: "不仅如此", fix: "而且 / 还有", cat: "AI 书面连接词" },
+    { term: "总而言之", fix: "说白了", cat: "AI 书面连接词" },
+    { term: "值得注意的是", fix: "顺便说一句", cat: "AI 书面连接词" },
+    { term: "换句话说", fix: "意思就是", cat: "AI 书面连接词" },
+    { term: "毋庸置疑", fix: "肯定", cat: "AI 书面连接词" },
+    { term: "综上所述", fix: "所以", cat: "AI 书面连接词" },
+    { term: "由此可见", fix: "你看", cat: "AI 书面连接词" },
+    { term: "简而言之", fix: "说白了", cat: "AI 书面连接词" },
+    { term: "归根结底", fix: "说到底", cat: "AI 书面连接词" },
+    { term: "不可否认", fix: "确实", cat: "AI 书面连接词" },
+    { term: "显而易见", fix: "一眼就能看出来", cat: "AI 书面连接词" },
+    { term: "与此同时", fix: "顺手 / 同时", cat: "AI 书面连接词" },
+    { term: "从而", fix: "这样就能", cat: "AI 书面连接词" },
+    { term: "进而", fix: "接着", cat: "AI 书面连接词" },
+    { term: "收起彩虹屁", fix: "不再光夸你", cat: "造作 AI 表述" },
+    { term: "宛如", fix: "就像", cat: "造作 AI 表述" },
+    { term: "犹如", fix: "就像", cat: "造作 AI 表述" },
+    { term: "堪称", fix: "算是", cat: "造作 AI 表述" },
+    { term: "不言而喻", fix: "很明显", cat: "造作 AI 表述" },
+    { term: "令人震惊的是", fix: "有意思的是", cat: "造作 AI 表述" }
+  ];
+
+  const FORBIDDEN_WORDS = [
+    "全网最强", "全网第一", "宇宙第一", "天花板", "碾压", "吊打",
+    "私信领", "加微信", "公众号回复", "评论区扣1", "扣1领", "梯子", "翻墙", "科学上网"
+  ];
+
+  const XHS_BRANDS = [
+    { label: "DeepSeek", re: /\bdeepseek\b/gi, fix: "常用大模型" },
+    { label: "Claude", re: /\bclaude\b/gi, fix: "本地 AI 助手" },
+    { label: "ChatGPT", re: /\bchatgpt\b/gi, fix: "对话模型" },
+    { label: "OpenAI", re: /\bopenai\b/gi, fix: "海外模型" },
+    { label: "WorkBuddy", re: /\bworkbuddy\b/gi, fix: "桌面助手" },
+    { label: "ChatCut", re: /\bchatcut\b/gi, fix: "剪辑软件" },
+    { label: "Kimi", re: /\bkimi\b/gi, fix: "长文工具" },
+    { label: "即梦", re: /即梦/g, fix: "生图工具" },
+    { label: "豆包", re: /豆包/g, fix: "常用助手" },
+    { label: "剪映", re: /剪映/g, fix: "剪辑工具" }
+  ];
+
+  const MOTHER_REF = "很多人用人工智能写文案总觉得假其实不是模型不行而是你直接把一整段要求甩给它没有给具体边界和反例只要先建一份避坑清单把常见套话拦掉再按说话气口拆短读起来就自然多了";
+
+  const EVAL_PRESETS = {
+    ai: {
+      label: "样例 A · 重度 AI 味稿",
+      title: "全网最强AI写作神器保姆级教程！彻底颠覆你的全链路效率",
+      script: "毋庸置疑，今天分享一个堪称王炸的保姆级AI写作神器。\n不仅如此，它还能从底层逻辑深度赋能你的全链路内容生产闭环。\n值得注意的是，很多能直接读本地文件的桌面AI工具往往在颗粒度上做不到降维打击。\n总而言之，这套方法论能帮你实现认知升级，建议闭眼冲，评论区扣1领完整提示词！"
+    },
+    xhs: {
+      label: "样例 B · 跨平台差异稿",
+      title: "用Claude和DeepSeek改写短视频稿，告别AI味太重的问题（附实测）",
+      script: "如果你平时用 DeepSeek 或 Claude 写口播稿\n总觉得读起来有一股端着的说明书味\n我把最容易翻车的几十个套话写成了一份规则脚本\n跑一遍就能自动标红长句子和尴尬连接词\n发抖音可以直接写软件全称方便大家搜\n发小红书前记得把品牌词换掉避免被限流\n想知道具体怎么配规则的朋友直接加微信发你"
+    },
+    clean: {
+      label: "样例 C · 达标真人口播",
+      title: "AI写的稿总觉得假？用规则脚本先拦一遍",
+      script: "很多人让 AI 写完口播稿\n张嘴一念总觉得怪怪的\n其实问题就出在三类词上\n第一类是营销号味太重的夸大词\n第二类是日常说话根本不用的公文黑话\n第三类是一口气念不完的超长定语\n所以我干脆把这些词做成一份拦截清单\n写完稿先跑一遍脚本自动标红\n一秒钟就知道哪几句得改成大白话\n你平时改 AI 稿最烦哪类词\n评论区聊聊"
+    }
+  };
+
   const WORKS = [
     {
-      id: "moots",
+      id: "travel-workbench",
       index: "01",
-      name: "Moots",
-      category: "浏览器扩展 · X 关系标注",
+      name: "旅游营销工作台",
+      category: "商业 AI 产品 · v0.10.2",
       year: "2026.10",
-      status: "v2.1.0 已交付",
-      accent: "#7C5CFF",
-      trayThumb: "./media/trays/tray-01-moots.png",
-      tagline: "刷到谁，就知道是否互关。零额外网络请求、零入侵的 X 时间线轻标注扩展。",
+      status: "商业付费产品",
+      accent: "#2B5288",
+      trayThumb: "./media/trays/tray-01-travel.png",
+      tagline: "给亲子游、研学与旅行社用的一站式桌面 AI 营销工作台——一场活动的全部宣传物料，收进稳定可控的商用交付流。",
+      evidenceType: "travel-badcases",
+      evidencePosition: "after-gallery",
       metrics: [
-        { label: "角色定位", value: "独立产品 & 实现" },
-        { label: "额外请求", value: "0 次主动抓取" },
-        { label: "主题兼容", value: "浅色 / 暗蓝 / 纯黑" },
-        { label: "数据存储", value: "100% 本地 IndexedDB" }
+        { label: "当前版本", value: "桌面端 v0.10.2" },
+        { label: "我的职责", value: "模板 / 规则 / Skill / 验收" },
+        { label: "模板沉淀", value: "9 套图文与长图排法" },
+        { label: "核心攻关", value: "防 AI 乱改实拍与二维码" }
+      ],
+      badcases: [
+        {
+          tab: "01 实拍人像保真",
+          badTitle: "常规直出：实拍喂给模型一起重绘",
+          badDesc: "把客户真实营地合影直接塞给多模态文生图，人脸极易畸变、营地招牌文字乱码，商家完全不敢直接发公众号。",
+          goodTitle: "v0.10.2 方案：绿幕占位 + 脚本原样回贴",
+          goodDesc: "拆分「AI 创意层」与「确定性保真层」：生图阶段只在构图框预留纯绿幕占位，后处理脚本按原比例抠绿回贴高清实拍原图，兼顾视觉质感与 100% 真实性。"
+        },
+        {
+          tab: "02 二维码 100% 可扫",
+          badTitle: "常规直出：大模型直接画底部二维码",
+          badDesc: "文生图模型生成的二维码几乎必然像素扭曲、扫码失败，整条活动推文发出去无法完成报名转化。",
+          goodTitle: "v0.10.2 方案：纯白合规区块 + 零损叠真码",
+          goodDesc: "在 9 套双排法模板中硬性预留纯白留白位，由确定性脚本直接叠加客户原图报名二维码并校核四周边距与对比度。"
+        },
+        {
+          tab: "03 资料冲突停下追问",
+          badTitle: "常规 Agent：带着矛盾口径硬出图",
+          badDesc: "商家丢来的 6 份 Word 行程表常有日期、人数、费用前后冲突，Agent 闷头补全直接出图会引发严重报价事故。",
+          goodTitle: "v0.10.2 方案：Human-in-the-loop 暂停核对",
+          goodDesc: "1 分 51 秒梳理完 6 份零散资料后主动停下，精准列出日期矛盾与关键缺失项请人工拍板，彻底杜绝带着幻觉交付。"
+        }
       ],
       media: [
-        {
-          type: "image",
-          tone: "light",
-          label: "浅色时间线",
-          src: "./media/moots-light.png",
-          caption: "在时间线、回复与引用卡片作者名旁轻标「互关」与「关注了你」，融入 X 原生信息流层级，不打断浏览节奏。"
-        },
-        {
-          type: "image",
-          tone: "dark",
-          label: "暗夜纯黑模式",
-          src: "./media/moots-dark.png",
-          caption: "自动侦测 X 的浅色、暗蓝与纯黑三套主题并切换徽章对比度，深夜刷推也不刺眼、不出现白底色块。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "扩展控制面板",
-          src: "./media/moots-popup.png",
-          caption: "极简弹窗仅保留实时状态、本机缓存规模与一键清空开关，不做多余配置项和账号绑定。"
-        },
-        {
-          type: "image",
-          tone: "dark",
-          label: "产品视觉主图",
-          src: "./media/moots-marquee.png",
-          caption: "以紫绿双环叠加交集隐喻「双向互关」概念，同步用于浏览器扩展商店主视觉。"
-        }
+        { type: "image", tone: "light", label: "工作台物料库实机", src: "./media/travel-materials.jpg", caption: "桌面软件真实界面：按活动维度集中管理 7 张多尺寸海报与公众号 8 屏长图，一键联动底层 Codex / Agent 引擎。" },
+        { type: "image", tone: "light", label: "冲突先停下追问", src: "./media/travel-verify.jpg", caption: "Human-in-the-loop 核对机制：1 分 51 秒梳理 6 份零散 Word 后，精准拦截前后日期冲突并列出缺失项。" },
+        { type: "image", tone: "dark", label: "活动海报成品", src: "./media/travel-poster.jpg", caption: "官方示例活动《可可奇遇记》产出的横版宣传海报：兼顾主视觉情绪、卖点勾选清单与清晰排版层级。" },
+        { type: "image", tone: "light", label: "研学知识图文卡", src: "./media/travel-knowledge.jpg", caption: "同一份活动资料卡联动生成小红书/公众号配套知识图文卡，确保多渠道宣传口径一致。" }
       ],
-      problem:
-        "高频使用 X 与同行、读者互动时，遇到一条熟面孔推文或新评论，想确认彼此是不是互关，总得把鼠标停在头像上等悬浮卡加载，甚至点进对方主页再退回来。这个不起眼的微摩擦每天重复几十次，极易打断浏览心流。",
-      solution:
-        "做一枚几乎察觉不到存在感的轻标注扩展：只要你正常刷首页、看评论区或浏览引用卡片，Moots 就会在作者 handle 旁给出柔和的「互关」或「关注了你」小标；未建立关系的用户保持完全空白，绝不制造视觉噪音。",
+      editorial: {
+        layout: "split",
+        quote: "商用 AI 产品的分水岭，从来不是「模型能不能画出惊艳样张」，而是「面对 100 份杂乱客户资料时，能不能做到零人脸畸变、零废码、零报价幻觉」。",
+        quoteCite: "PRODUCT RETROSPECTIVE · NOVA-TRAVEL-ARTICLE V0.10.2",
+        chapters: [
+          {
+            kicker: "01 / 业务现场的真实死穴",
+            title: "为什么把 Prompt 写更长，救不了旅行社的商用长图？",
+            body: "亲子游、研学营与中小旅行社每筹备一场新活动，都要从零散的行程 Word、会议记录与实拍照片里反复扒信息，再找外包设计做多尺寸海报和 8 屏公众号长图。早期直接套通用大模型生图，很快撞上三堵墙：人脸和真实景区被模型重绘失真、底部报名二维码扫不出来、多张长图拼接出现生硬色差断层。靠不断加长负向提示词只能碰运气，根本无法稳定收费交付。"
+          },
+          {
+            kicker: "02 / 架构破局与模板沉淀",
+            title: "拆分「AI 创意层」与「确定性保真层」，把翻车经验反写进 Skill",
+            body: "我深度参与核心公众号模块（nova-travel-article，兼容 WorkBuddy / Codex / Claude Code）的模板拆解、规则打磨、Skill/脚本迭代与效果验收。我们把整条链路拆成两半：AI 专注负责画面情绪、插画风格与文案结构，所有关乎商用的硬要素（真实实拍图、真二维码、连续底图无缝衔接）全部交给确定性脚本规则兜底；同时沉淀 9 套图文/长图双排法模板，每发现一类 Bad Case 就归因写进规则与验收单，推动研发持续迭代至 v0.10.2。"
+          }
+        ],
+        sidebarTitle: "DELIVERY NOTES · 关键工程沉淀",
+        sidebarItems: [
+          { title: "9 套双排法模板库", desc: "覆盖亲子营、研学课与景区长图，支持连续底图无缝过渡" },
+          { title: "Human-in-the-loop 门禁", desc: "资料冲突先暂停追问 3 个关键项，确认后再批量出图" },
+          { title: "多宿主 Agent 兼容", desc: "规则与 Skill 同步兼容 WorkBuddy / Codex / Claude Code" }
+        ]
+      },
       decisions: [
         {
-          topic: "如何获取关系数据，同时绝对不碰账号风控？",
-          avoid: "常规做法：后台静默调 X GraphQL 接口轮询拉取全量关注列表，易触发限流甚至封号。",
-          pick: "我的取舍：100% 被动读流——只拦截解析 X 原本就已返回给当前页面的 JSON 响应里的关系字段，不主动发起任何额外请求。"
+          topic: "大模型总把实拍与二维码画废，为什么果断放弃继续卷 Prompt？",
+          avoid: "常规做法：不断堆砌负向提示词祈祷模型不要改人脸、不要改二维码，商用稳定性始终看运气。",
+          pick: "我的取舍：承认生成模型的确定性边界，用绿幕占位 + 纯白块贴真图把商用可用率拉到 100%。"
         },
         {
-          topic: "如何在频繁改版的 X 前端里做到稳定渲染与不串样式？",
-          avoid: "常规做法：直接向 X 页面 DOM 注入全局 CSS 类名，极易与原站样式冲突或窄屏错位。",
-          pick: "我的取舍：徽章组件封装在 Shadow DOM 内隔离样式，结合窄屏（280px–1000px）自动降级为微圆点态并做性能基准回归。"
+          topic: "如何防止零散的 Bad Case 修复停留在人工 PS，无法沉淀到下一版？",
+          avoid: "常规做法：每次出图翻车就手工修一下发走，换个活动继续踩同一批排版与幻觉坑。",
+          pick: "我的取舍：建立系统化 Bad Case 归因台账，把高频错位与口径冲突直接转化为 Skill 规则与 QA 检查项。"
         }
       ],
-      pipelineHeading: "被动读流与零入侵渲染链路",
+      pipelineHeading: "从零散资料到商用长图的安全交付链路",
       pipeline: [
-        { step: "01", title: "被动拦截响应", desc: "监听页面既有请求体，只读已下发的用户关系字段" },
-        { step: "02", title: "本地索引落库", desc: "关系映射存入浏览器 IndexedDB，零云端上传" },
-        { step: "03", title: "节点精准定位", desc: "MutationObserver 识别时间线、评论与引用卡片作者位" },
-        { step: "04", title: "Shadow DOM 注入", desc: "按浅色/暗蓝/纯黑主题动态匹配徽章与窄屏回退" }
+        { step: "01", title: "多源资料结构化", desc: "梳理 Word 行程、纪要与实拍库，生成标准活动资料卡" },
+        { step: "02", title: "冲突拦截追问", desc: "检出日期/口径矛盾与缺项，先停下确认零幻觉" },
+        { step: "03", title: "9 套模板连续出图", desc: "按双排法生成连续底图，预留绿幕与纯白合规位" },
+        { step: "04", title: "确定性保真合成", desc: "原样回贴实拍与真二维码，同源交付多渠道物料" }
       ],
       links: []
     },
     {
-      id: "pindou",
+      id: "yiyao-workbench",
       index: "02",
-      name: "一格一豆",
-      category: "纯前端工具 · 确定性算法",
-      year: "2026.08",
-      status: "纯浏览器零后端",
-      accent: "#F26B21",
-      trayThumb: "./media/trays/tray-02-pindou.png",
-      tagline: "把一张图片，变成能直接拿在手里照着拼的图纸。一次克制地拒绝滥用大模型的产品实践。",
+      name: "亦垚创作工作台",
+      category: "AIGC 自动化与双层质检流水线",
+      year: "2026.11 – 至今",
+      status: "已跑通 12 期实拍成片",
+      accent: "#0F766E",
+      trayThumb: "./media/trays/tray-02-yiyao.png",
+      tagline: "基于 380+ 高赞口播样本搭建的 AIGC 生产与质检流水线——把主观“去 AI 味 / 防限流”拆解为可执行的规则硬检 + 独立只读模型盲审。",
+      evidenceType: "eval-sandbox",
+      evidencePosition: "before-gallery",
       metrics: [
-        { label: "角色定位", value: "独立产品 & 研发" },
-        { label: "色卡覆盖", value: "173 种 Artkal 实色" },
-        { label: "核心算法", value: "Oklab 感知色域" },
-        { label: "部署架构", value: "0 后端 · 0 大模型" }
+        { label: "语料底座", value: "380+ 高赞逐字稿" },
+        { label: "实战落地", value: "跑通 12 期实拍成片" },
+        { label: "规则门禁", value: "55 毒词 · 气口 · 查重" },
+        { label: "双端分装", value: "1 次拍摄通吃双平台" }
       ],
-      media: [
-        {
-          type: "image",
-          tone: "light",
-          label: "工作台主界面",
-          src: "./media/pindou-desktop.png",
-          caption: "暖纸实体工作台美学：拖入任意图片后即时选择底板尺寸与颜色数量上限，所见即所拼。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "29×29 图纸对照",
-          src: "./media/pindou-pattern.jpg",
-          caption: "原图、低像素采样与 29×29（841 颗 / 22 色）真实 Artkal 色号图纸同屏核对，避免转图偏色。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "直接打印版图纸",
-          src: "./media/pindou-print.jpg",
-          caption: "同一份颜色矩阵驱动高清 PNG 与 A4 直接打印版，附带坐标标尺与逐色精确颗粒用量表。"
-        }
-      ],
-      problem:
-        "陪朋友手工拼豆时发现，市面上的转图小工具普遍有三个硬伤：一是按 RGB 欧氏距离硬算颜色，肉眼看着色偏很严重；二是生成的图纸色号跟手头买的真实豆子对不上；三是还要注册登录、把私人照片传到陌生服务器。",
-      solution:
-        "用极简暖纸手账体验把「传图 → 裁切适配 → 实时预览 → 清点色号颗粒 → 导出/打印」收在单页纯前端里完成。照片全程不离开本地浏览器，3 秒输出一份标好行列坐标、真实色号编码和精确颗数的可直接照拼图纸。",
+      media: [],
+      editorial: {
+        layout: "two-col",
+        quote: "让写稿的同一个大模型自己检查“有没有 AI 味”，就像让考生自己给自己阅卷——只有把确定性红线交给脚本，把语感裁决交给隔离上下文的独立盲审，质量才不会飘。",
+        quoteCite: "EVAL ARCHITECTURE · TWO-LAYER QUALITY GATE",
+        cols: [
+          {
+            kicker: "01 / 为什么必须做规则硬检前置？",
+            title: "把主观“像不像人话”，拆成毫秒级确定性指标",
+            body: "做 AI 自媒体初期，直接让大模型写口播稿经常满嘴「赋能 / 闭环 / 保姆级 / 毋庸置疑」，念出来像翻译腔说明书；发小红书还容易因为直接带第三方软件全称或超 20 字标题被限流。我把 380+ 份真实高赞逐字稿拆解后，先将所有可穷举的硬红线——55 条 AI 毒词、嵌套长定语正则、单行 >18 字气口上限、3-gram 母本查重率（防 ASR 判重）以及小红书/抖音差异化禁词——写进零成本的确定性规则脚本（即上方可现场试玩的引擎），任何稿件未过硬检一律拦截，直接省下 80%+ 无效大模型复审开销。"
+          },
+          {
+            kicker: "02 / 为什么还要配独立盲审与双端分装？",
+            title: "彻底废除「球员兼裁判」，单次拍摄一鱼两吃",
+            body: "规则脚本能保证零低级硬伤，但管不了逻辑生硬与口语自然度。我对比了 Claude Code 与 Codex 在写稿、审查与脚本工程不同环节的稳定性与成本后，在流程上做了一次硬隔离：硬检 PASS 后，另起全新只读上下文的独立盲审角色做「工位聊天测试」，挑出任意一句别扭表达即打回重写；成片阶段再叠加画面防遮挡与音频响度检查。同时口播正文保持 0 第三方软件全称，拍一遍即可自动分装出小红书（严格脱敏 + ≤20 字标题）与抖音（放开真实软件名吃搜索流量）两套包装，已稳定跑通 12 期实拍成片。"
+          }
+        ]
+      },
       decisions: [
         {
-          topic: "为什么作为 AI 产品经理，这个项目反而坚决不用大模型？",
-          avoid: "常规做法：套一层多模态图生图接口“AI 生成像素画”，生成慢、花钱，且输出像素不对齐网格、色号纯靠瞎编。",
-          pick: "我的取舍：认清问题本质是「感知色域匹配 + 量化聚类」，纯浏览器内用 Oklab 色空间做确定性计算，更快、零成本、100% 可复现。"
+          topic: "为什么坚持“规则脚本先行 + 模型盲审兜底”两层门禁，而不是全交给 LLM？",
+          avoid: "常规做法：把整篇稿子丢给大模型问“有没有违禁词和 AI 味”，成本高、漏检多且每次打分飘忽不定。",
+          pick: "我的取舍：确定性规则负责 100% 零漏检拦截硬伤，隔离上下文的模型只负责高阶口语自然度终审，各司其职。"
         },
         {
-          topic: "如何防止预览图、用量清单和打印稿三者数据打架？",
-          avoid: "常规做法：预览画布、统计表与打印导出各自重算一遍，经常出现清单颗数和图纸格子对不上。",
-          pick: "我的取舍：收敛为单一颜色矩阵真源（Single Matrix Source），预览、统计清单、PNG 导出与打印排版全部消费同一份矩阵，内置「图例合计 = 非空格」自检。"
+          topic: "小红书严禁第三方软件导流、抖音又需要软件全称拿搜索流量，怎么避免拍两遍？",
+          avoid: "常规做法：要么一套文案直接双发导致小红书限流，要么辛苦录两套不同口播。",
+          pick: "我的取舍：在脚本层规定口播正文 0 品牌全称、字幕与发布文案按平台模板自动分装，一次拍摄同时拿下双端分发。"
         }
       ],
-      pipelineHeading: "纯前端确定性转图与出稿链路",
+      pipelineHeading: "规则硬检 × 独立盲审四步生产流水线",
       pipeline: [
-        { step: "01", title: "本地画布采样", desc: "支持 Cover / Contain 适配宽图与竖图，纯端侧零上传" },
-        { step: "02", title: "Oklab 感知匹配", desc: "在人眼均匀色域中映射至 173 种 Artkal S-5mm 实色" },
-        { step: "03", title: "单矩阵收敛", desc: "按颜色上限合并微弱噪点色，生成唯一色号坐标矩阵" },
-        { step: "04", title: "多视图同步出稿", desc: "一份矩阵同步渲染预览、用量表、高清 PNG 与打印版" }
+        { step: "01", title: "单母本抽骨换肉", desc: "从 380+ 真实爆款锁定单篇骨架，严控 3-gram 重合率" },
+        { step: "02", title: "规则脚本毫秒硬检", desc: "自动拦截 55 毒词、长定语、>18 字气口与平台禁词" },
+        { step: "03", title: "隔离上下文盲审", desc: "全新只读盲审官做「工位聊天测试」，一票否决打回" },
+        { step: "04", title: "音画 QA 与双端分装", desc: "自动核验字幕安全区与响度，一次实拍双平台差异包装" }
       ],
       links: []
     },
@@ -159,7 +262,7 @@
       status: "GitHub v1.1.0 开源",
       accent: "#2563EB",
       trayThumb: "./media/trays/tray-03-cursor.png",
-      tagline: "四套游戏鼠标主题，加上一句话自制任意 IP 光标的开源 Agent Skill。",
+      tagline: "四套游戏鼠标主题，加上一句话自制任意 IP 光标的开源 Agent Skill——支持直接在当前页面实时试戴。",
       showCursorTryBar: true,
       metrics: [
         { label: "开源版本", value: "GitHub v1.1.0" },
@@ -168,57 +271,45 @@
         { label: "质量门禁", value: "8 项脚本回归全绿" }
       ],
       media: [
-        {
-          type: "video",
-          tone: "dark",
-          label: "真机演示视频",
-          src: "./media/theme-cursor-demo.mp4",
-          poster: "./media/theme-cursor-lol.jpg",
-          caption: "25 秒 macOS 真机演示：四套游戏鼠标皮肤实时切换，直观展示指尖角色在不同交互状态下的动作细节。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "英雄联盟小队",
-          src: "./media/theme-cursor-lol.jpg",
-          caption: "英雄联盟 12 角色动作体系：阿狸常驻指针、拉克丝文本输入、金克丝点击态、提莫禁用态等语义一一对应。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "瓦罗兰特小队",
-          src: "./media/theme-cursor-val.jpg",
-          caption: "瓦罗兰特特工指尖小队：按特工技能特征映射 macOS 系统光标动作，兼顾识别度与像素清晰度。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "三角洲行动",
-          src: "./media/theme-cursor-delta.jpg",
-          caption: "三角洲行动战术小队：验证同一套 `$theme-cursor` Skill 跨不同画风与游戏 IP 的快速复用能力。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "王者荣耀小队",
-          src: "./media/theme-cursor-hok.jpg",
-          caption: "王者荣耀人气皮肤小队：每套均打包独立 `.cape`、校验清单与一键恢复系统光标脚本。"
-        }
+        { type: "video", tone: "dark", label: "25s 真机演示视频", src: "./media/theme-cursor-demo.mp4", poster: "./media/theme-cursor-lol.jpg", caption: "25 秒 macOS 真机演示：四套游戏鼠标皮肤实时切换，直观展示指尖角色在不同交互状态下的动作细节。" },
+        { type: "image", tone: "light", label: "英雄联盟小队", src: "./media/theme-cursor-lol.jpg", caption: "英雄联盟 12 角色动作体系：阿狸常驻指针、拉克丝文本输入、金克丝点击态、提莫禁用态语义一一对应。" },
+        { type: "image", tone: "light", label: "瓦罗兰特小队", src: "./media/theme-cursor-val.jpg", caption: "瓦罗兰特特工指尖小队：按特工技能特征映射 macOS 系统光标动作，兼顾识别度与像素清晰度。" },
+        { type: "image", tone: "light", label: "三角洲行动", src: "./media/theme-cursor-delta.jpg", caption: "三角洲行动战术小队：验证同一套 `$theme-cursor` Skill 跨画风、跨游戏 IP 的快速复用能力。" },
+        { type: "image", tone: "light", label: "王者荣耀小队", src: "./media/theme-cursor-hok.jpg", caption: "王者荣耀人气皮肤小队：每套均打包独立 `.cape`、校验清单与一键恢复系统光标脚本。" }
       ],
-      problem:
-        "在 macOS 上定制一套真正好用的游戏角色鼠标皮肤门槛极高：不仅要设计 12 种语义动作图，还要逐一裁切 1x/2x/5x/10x 四档 Retina 分辨率、手工校准几十个像素级点击热点坐标并打包进 Mousecape，普通玩家根本玩不转。",
-      solution:
-        "我设计了「成品包开箱即用 + Agent 一句话自制任意 IP」双路径：一方面先手工打磨并公开 4 套热门游戏成品主题包，另一方面把整条设计、切图、热点标定、打包部署与失败回滚流程封装成开源 Codex Skill（$theme-cursor），让人人都能低门槛定制自己的专属光标。",
+      editorial: {
+        layout: "split",
+        quote: "如果只做 4 套皮肤压缩包，它只是一个静态美术作品；把整条语义拆解、热点校准与失败回滚抽象成开源 Skill，它就变成了人人都能跑通的无限 IP 生成器。",
+        quoteCite: "OPEN-SOURCE AGENT SKILL · GITHUB V1.1.0",
+        chapters: [
+          {
+            kicker: "01 / 双路径产品定义",
+            title: "既让普通玩家 10 秒换上成品，又让极客一句话生成任意角色",
+            body: "在 macOS 上定制一套真正好用的角色鼠标皮肤门槛极高：不仅要设计 12 种系统语义动作图，还要逐一裁切 1x/2x/5x/10x 四档 Retina 分辨率、手工校准几十个像素级点击热点坐标（HotSpot）并打包进 Mousecape。我设计了「开箱即用成品包 + AI 一句话自制」双路径：一方面先手工打磨并公开 LOL、瓦罗兰特、三角洲、王者荣耀 4 套高完成度主题（48 张动作图、29 条系统映射），另一方面把整条流程封装成开源 Codex Skill（$theme-cursor）。"
+          },
+          {
+            kicker: "02 / 工程化与防翻车验收",
+            title: "怎么保证 AI 做出的系统光标点得准、边缘不糊、还不把桌面搞崩？",
+            body: "鼠标指针是操作系统最高频的交互锚点，热点偏 3 像素就会点歪按钮，卸载不干净更会吓退普通用户。我在 Skill 里强制固化了像素级热点标定规则、Mousecape 真机读回校验与 8 项自动化回归测试脚本；每次部署前自动创建原系统光标快照，确保任何时候都能一键无损恢复，最终通过全部回归发布 GitHub v1.1.0。"
+          }
+        ],
+        sidebarTitle: "SKILL CAPABILITIES · 工程规格",
+        sidebarItems: [
+          { title: "12 态角色语义规范", desc: "默认/点击/输入/等待/禁用等状态精准匹配角色技能特征" },
+          { title: "4 档 Retina 切图", desc: "1x / 2x / 5x / 10x 自动居中去底，高分屏边缘锐利" },
+          { title: "8 项回归 + 快照回滚", desc: "覆盖前自动备份系统光标，零风险一键恢复" }
+        ]
+      },
       decisions: [
         {
-          topic: "为什么不止做静态皮肤包，而要封装成 Agent Skill？",
-          avoid: "常规做法：做完 4 套皮肤发个网盘压缩包了事，用户想要别的角色或动漫 IP 只能干等作者更新。",
-          pick: "我的取舍：把最佳实践沉淀成结构化 Skill（角色语义映射规范 + 脚本工具链 + 验收清单），让能力从“4 个固定作品”升级为“无限题材生成工作流”。"
+          topic: "为什么不止做静态皮肤包，而要额外封装成开源 Agent Skill？",
+          avoid: "常规做法：做完 4 套皮肤发个网盘链接，用户想要其他动漫或游戏 IP 只能等作者手工更新。",
+          pick: "我的取舍：把最佳实践沉淀成结构化 Skill 与工具链，让产品价值从「4 个作品」升维为「无限题材工作流」。"
         },
         {
-          topic: "如何防止 AI 生成的光标点不准、边缘糊、或者把系统鼠标搞坏？",
-          avoid: "常规做法：生完图直接硬套默认中心点，结果点击按钮经常偏几像素，卸不干净还把桌面搞崩。",
-          pick: "我的取舍：固化像素级热点校准 + Mousecape 真机读回校验 + 8 项自动化回归脚本 + 覆盖前自动创建系统快照，确保一键无损恢复。"
+          topic: "如何在 AI 生图不稳定时守住像素级点击手感？",
+          avoid: "常规做法：生完图直接硬套默认中心点，点击按钮经常偏移几像素。",
+          pick: "我的取舍：引入逐状态热点校准规范 + Mousecape 真机读回 + 8 项回归校验门禁，不合格直接拦截。"
         }
       ],
       pipelineHeading: "$theme-cursor 开源 Skill 四步流水线",
@@ -233,15 +324,96 @@
       ]
     },
     {
-      id: "life-game",
+      id: "website-v4",
       index: "04",
+      name: "官网 V2.2→V4.0 架构重构",
+      category: "现网诊断 · PRD · 双端原型",
+      year: "2026.12",
+      status: "已进入 UI 与研发评审",
+      accent: "#EA580C",
+      trayThumb: "./media/trays/tray-04-website.png",
+      tagline: "走查 PC / 移动双端现网定位 6 项核心卡点，化解创始人 B/C 品牌锚点冲突，独立输出 V4.0 PRD、双端可交互原型与 11 条 QA 签收表。",
+      evidenceType: "site-compare",
+      evidencePosition: "before-gallery",
+      metrics: [
+        { label: "现网诊断", value: "PC / 移动 6 项核心卡点" },
+        { label: "架构定案", value: "旗舰主站 + 独立社区" },
+        { label: "产研交付", value: "PRD + 双端原型 + 接口" },
+        { label: "验收闭环", value: "11 条 QA 签收标准" }
+      ],
+      siteCompare: {
+        old: [
+          { title: "信息极度稀疏（5 屏仅 260 字）", desc: "整页高达 7,373px 却仅 1 个数据，缺少企业方案、真实案例与团队班底，发给合作方仍得另发 19 页 PDF。" },
+          { title: "首屏 3–4 秒空动画 + 滚动劫持", desc: "强依赖滚轮精确位置淡入淡出，客户自行滑动极易停在半透明文字或重叠卡片的残缺画面。" },
+          { title: "B / C 品牌锚点与线索混流", desc: "同一首页混排个人低价会员货架与企业定制服务，全部咨询指向同一企微码，既掉价又无法归因。" },
+          { title: "/community 对未登录访客 307 拦截", desc: "陌生访客点击公开社区直接撞登录墙流失，移动端（390×844）更缺失导航抽屉无法直达板块。" }
+        ],
+        new: [
+          { title: "定案「旗舰主站 + 独立社区子区」", desc: "逻辑彻底分离、域名统一承接：主站 100% 聚焦企业 AI 与增长（零低价卖课露出），C 端转化收口至独立社区页。" },
+          { title: "取消滚动劫持，首屏 0 阻塞直出价值", desc: "对标 Linear / Dify 改用自然滚动 + 吸顶导航，首屏直接亮明核心定位、4 格信任指标与低摩擦双 CTA。" },
+          { title: "双端活码分流 + 免登录精选试读", desc: "拆分商务诊断弹窗 A 与个人会员弹窗 B 实现线索归因；后台勾选 5 篇精选代表作支持未登录直读全文。" },
+          { title: "可落地的完整产研交付包", desc: "独立交付 V4.0 修订 PRD、双端可交互 HTML Demo、后台动态配置字段约定、路由 R1/R2 兼容方案与 11 条 QA 签收表。" }
+        ]
+      },
+      media: [
+        { type: "image", tone: "dark", label: "V4.0 旗舰主站首屏原型", src: "./media/site-v4-hero.jpg", caption: "V4.0 双端可交互原型实拍：顶部内置「主站 / 独立社区」双区切换，首屏 0 空动画直出核心定位、双 CTA 与 4 格信任指标。" },
+        { type: "image", tone: "dark", label: "V4.0 双轮驱动支柱架构", src: "./media/site-v4-pillars.jpg", caption: "非对称双支柱信息架构：将「企业 AI 应用与业务落地」置为主轴，辅以「AI 知识传播与流量增长」与 6 格核心能力横带。" }
+      ],
+      editorial: {
+        layout: "split",
+        quote: "改版最难的不是画一个好看的新首页，而是在企业高客单门面与个人付费社群之间划出清晰边界——既不掉价，也不割裂品牌域名。",
+        quoteCite: "PRODUCT ARCHITECTURE · V2.2 → V4.0",
+        chapters: [
+          {
+            kicker: "01 / 从现网走查到顶层定位重构",
+            title: "用 6 项实测证据推动改版，再根据创始人反馈推倒重定 B/C 双区",
+            body: "接手官网优化时，我没有直接凭感觉画原型，而是先在 PC（1440×900）与移动（390×844）实机逐屏走查，抓出 5 屏仅 260 字、首屏 3–4 秒空动画、滚轮劫持导致文字半透明重叠、/community 对游客 307 拦截等 6 项硬卡点。随后对标 Linear、Dify 等 5 个标杆站产出初版方案，并在收到创始人关于「首页出现个人低价货架会拉低企业 CEO 认知锚点」的尖锐反馈后，果断在 V4.0 确立「旗舰主站 + 独立社区子区」双区架构。"
+          },
+          {
+            kicker: "02 / 尊重研发与 UI 边界的工程化交付",
+            title: "给出 R1/R2 路由二选一，把高保真视觉空间留给专职 UI",
+            body: "为了不侵入既有已登录会员的 `/community` 登录守卫，我在 PRD 里专门为前后端准备了两套工程落地选项：R1（同路由按登录态分流）与 R2（新建公开静态路由零改动旧守卫），并补齐管理后台 6 项免发版动态配置字段与 1.5s 超时兜底。同时用双端可交互 HTML 原型跑通全部逻辑与跳转，在 PRD 中明确「正式高保真视觉全权交由专职 UI 主导」，让团队评审高效收敛。"
+          }
+        ],
+        sidebarTitle: "DELIVERABLES · 产研评审物料包",
+        sidebarItems: [
+          { title: "V4.0 正式修订 PRD", desc: "覆盖双区路由规则表、7 屏低保真骨架与后台配置项" },
+          { title: "双端可交互 HTML Demo", desc: "支持主站/社区一键切换，零理解偏差对齐团队共识" },
+          { title: "11 条 QA 签收红线", desc: "锁死断点适配、免登录放行、双端线索归因与异常兜底" }
+        ]
+      },
+      decisions: [
+        {
+          topic: "如何兼顾企业高客单门面与 C 端社群转化，又不把品牌拆成两个域名？",
+          avoid: "常规做法：把个人会员价直接堆在官网首页拉低商务锚点，或另买新域名分散自然搜索权重。",
+          pick: "我的取舍：同域名下逻辑彻底隔离——主站零低价露出，仅留顶栏与底部 2 处克制入口导流至独立社区页。"
+        },
+        {
+          topic: "PM 做了可交互 HTML 原型后，如何避免与专职 UI 设计师产生权责冲突？",
+          avoid: "常规做法：只给抽象文档导致各自脑补，或硬把粗糙原型当最终视觉压给 UI 照抄。",
+          pick: "我的取舍：用 HTML Demo 100% 锁死信息架构、交互状态与业务口径，正式视觉风格与精修全权交由 UI 主导。"
+        }
+      ],
+      pipelineHeading: "从现网实测到产研评审的四步推进",
+      pipeline: [
+        { step: "01", title: "双端现网逐屏诊断", desc: "实测 1440/390 断点，量化 6 项体验与转化卡点" },
+        { step: "02", title: "标杆拆解与双区定案", desc: "对标 Linear/Dify，化解创始人 B/C 品牌锚点冲突" },
+        { step: "03", title: "PRD + 原型 + 接口约定", desc: "输出交互 Demo、R1/R2 路由方案与后台免发版字段" },
+        { step: "04", title: "11 条 QA 签收闭环", desc: "固化免登录试读、线索分流与兜底验收标准进评审" }
+      ],
+      links: []
+    },
+    {
+      id: "life-game",
+      index: "05",
       name: "Life/Game",
-      category: "游戏化 PWA · 已上线公网",
+      category: "独立造物 · 水墨策略 PWA",
       year: "2026.09",
       status: "公网可直达体验",
       accent: "#148676",
-      trayThumb: "./media/trays/tray-04-lifegame.png",
-      tagline: "你走过的路，正在成为山河。一款水墨策略风、离线优先的游戏化人生管理应用。",
+      trayThumb: "./media/trays/tray-05-lifegame.png",
+      tagline: "你走过的路，正在成为山河。一款东方水墨策略风、离线优先的游戏化人生管理应用。",
+      hidePipeline: true,
       metrics: [
         { label: "上线状态", value: "Firebase 公网在线" },
         { label: "核心玩法", value: "八域山河进度闭环" },
@@ -249,58 +421,139 @@
         { label: "工程验收", value: "46 项同步与单测" }
       ],
       media: [
-        {
-          type: "image",
-          tone: "dark",
-          label: "水墨山河设计真源",
-          src: "./media/lifegame-master.jpg",
-          caption: "开工写代码前先锁定的《水墨八域山河》视觉真源：将长期习惯与任务具象化为逐步点亮的八方疆域。"
-        },
-        {
-          type: "image",
-          tone: "dark",
-          label: "公网实机运行界面",
-          src: "./media/lifegame-realm.jpg",
-          caption: "已部署上线的真实运行画面：支持记录今日行动、结算经验与星币、日/月复盘以及自我补给奖励兑换。"
-        }
+        { type: "image", tone: "dark", label: "水墨山河设计真源", src: "./media/lifegame-master.jpg", caption: "开工写代码前锁定的《水墨八域山河》视觉真源：将长期习惯与任务具象化为逐步点亮的八方疆域。" },
+        { type: "image", tone: "dark", label: "公网实机运行界面", src: "./media/lifegame-realm.jpg", caption: "已上线真实运行画面：支持记录今日行动、结算经验与星币、日/月复盘以及自我补给奖励兑换。" }
       ],
-      problem:
-        "传统待办清单勾完一项就消失了，很难攒出长期推进的掌控感；而市面上现有的游戏化 Todo 应用大多走高饱和像素风，时间一长容易显得幼稚杂乱，缺少让人每天愿意打开静心规划的审美沉静感。",
-      solution:
-        "以东方青绿水墨与策略疆域为视觉隐喻，构建「今日行动 → 结算经验与星币 → 点亮八域山河 → 日/月复盘 → 补给宝箱兑换」完整个人成长闭环。作为渐进式 Web 应用（PWA）部署公网，桌面与手机均可添加到主屏像原生 App 一样秒开。",
+      editorial: {
+        layout: "essay",
+        quote: "传统待办清单勾完一项就消失了，攒不出掌控感；我想要一款每天打开时让人安静下来、能亲眼看见自己把生活走成一片山河的工具。",
+        quoteCite: "MAKER ESSAY · VISUAL SOURCE FIRST",
+        lead: "做 Life/Game 的起点很简单：市面上多数游戏化 Todo 都走高饱和像素风，新鲜三天就觉得喧闹幼稚。于是我决定把「东方青绿水墨」和「策略疆域点亮」结合起来，给自己造一款愿意长期打开的 PWA 应用。",
+        paragraphs: [
+          "在 AI 辅助编码的时代，写出一堆能跑的页面非常容易，难的是不把它做成千篇一律的通用 SaaS 后台。我在这个项目里跑通了「视觉真源先行」的工作法——写第一行代码前，先打磨锁定 1 张高定水墨策略主视觉概念稿作为唯一基准，再按色盘、宣纸材质、印章微交互 1:1 工程还原。",
+          "功能上刻意克制，只保留「今日行动 → 结算经验与星币 → 点亮八域山河 → 日/月结构化复盘 → 补给宝箱兑换」一条正向闭环。为了保证通勤断网或跨设备使用绝不丢数据，底层采用 IndexedDB 离线优先写入 + Firestore 增量同步，并专门补齐了 46 项单元与同步冲突边界测试，最终部署至 Firebase 公网长期可用。"
+        ]
+      },
       decisions: [
         {
-          topic: "如何在 AI 辅助开发下避免界面做歪成“千篇一律的通用后台”？",
-          avoid: "常规做法：上来直接让 AI 写 React 组件和数据库，边写边凑样式，成品视觉毫无气质。",
-          pick: "我的取舍：坚持「视觉真源先行」工作法——先敲定 1 张完整高定水墨策略主视觉概念稿作为唯一基准，再按色盘、材质与排版 1:1 工程还原。"
+          topic: "AI Coding 时代怎么防止自己做出的应用充满“通用模板味”？",
+          avoid: "常规做法：上来直接让 AI 写 React 页面和数据库，边写边凑样式，成品毫无独特气质。",
+          pick: "我的取舍：先立 1 张完整高定视觉真源图作为唯一美学标尺，再用工程 1:1 贴合还原。"
         },
         {
-          topic: "多设备使用且偶尔断网，怎么保证记录不丢、不互相覆盖？",
-          avoid: "常规做法：纯依赖在线接口实时读写，断网白屏转圈；或直接暴力全量覆盖云端文档。",
-          pick: "我的取舍：采用 IndexedDB 离线优先写入 + Google / Firestore 增量同步模型，专门补齐 46 项单元与同步冲突边界测试保底。"
+          topic: "多设备切换且偶尔断网，怎么保证个人成长记录不丢不冲突？",
+          avoid: "常规做法：纯依赖在线接口实时读写，断网就白屏转圈，或全量暴力覆盖云端数据。",
+          pick: "我的取舍：IndexedDB 离线优先 + 增量同步，配 46 项自动化同步边界单测保底。"
         }
-      ],
-      pipelineHeading: "个人成长正向反馈闭环",
-      pipeline: [
-        { step: "01", title: "定义行动与疆域", desc: "将学业、创作、体能等长期维度映射为八大疆域" },
-        { step: "02", title: "完成结算经验星币", desc: "每项微小推进即时结算可视化成长数值与山河进度" },
-        { step: "03", title: "日/月结构化复盘", desc: "沉淀有效动作与卡点记录，避免盲目打卡刷分" },
-        { step: "04", title: "补给宝箱正向兑换", desc: "用攒下的星币心安理得兑换休息与娱乐奖励" }
       ],
       links: [
         { label: "直接打开线上版体验 ↗", href: "https://life-game-7bf81c77.web.app/", primary: true }
       ]
     },
     {
+      id: "pindou",
+      index: "06",
+      name: "一格一豆",
+      category: "独立造物 · 确定性算法工具",
+      year: "2026.08",
+      status: "纯浏览器零后端",
+      accent: "#F26B21",
+      trayThumb: "./media/trays/tray-06-pindou.png",
+      tagline: "把一张图片，变成能直接拿在手里照着拼的图纸。一次作为 AI 产品经理、反而克制拒绝滥用大模型的产品实践。",
+      hidePipeline: true,
+      metrics: [
+        { label: "角色定位", value: "独立产品 & 研发" },
+        { label: "色卡覆盖", value: "173 种 Artkal 实色" },
+        { label: "核心算法", value: "Oklab 感知色域" },
+        { label: "部署架构", value: "0 后端 · 0 大模型" }
+      ],
+      media: [
+        { type: "image", tone: "light", label: "工作台主界面", src: "./media/pindou-desktop.png", caption: "暖纸实体工作台美学：拖入任意图片后即时选择底板尺寸与颜色上限，所见即所拼。" },
+        { type: "image", tone: "light", label: "29×29 图纸对照", src: "./media/pindou-pattern.jpg", caption: "原图、低像素采样与 29×29（841 颗 / 22 色）真实 Artkal 色号图纸同屏核对，彻底解决偏色。" },
+        { type: "image", tone: "light", label: "直接打印版图纸", src: "./media/pindou-print.jpg", caption: "同一份颜色矩阵驱动高清 PNG 与 A4 打印版，附带坐标标尺与逐色精确颗粒用量表。" }
+      ],
+      editorial: {
+        layout: "essay",
+        quote: "判断一个 AI 产品经理是否成熟，不仅看他多会用大模型，更看他在什么场景下敢坚定地说：「这里根本不该用大模型」。",
+        quoteCite: "MAKER ESSAY · DETERMINISTIC FIRST",
+        lead: "陪朋友手工拼豆时发现，市面上几乎所有转图小工具都有三个硬伤：按 RGB 欧氏距离硬算色偏严重、色号跟手里买的真实豆子对不上、还要强制注册把私人照片传到陌生服务器。",
+        paragraphs: [
+          "当时很多人第一反应是「接个多模态模型 AI 生成像素画」。但我拆解后发现，这个问题的本质是「人眼感知色域匹配 + 量化聚类」——用大模型不仅慢、花钱，输出像素还对不齐 29×29 物理网格、色号纯靠瞎编。最终我彻底砍掉后端与大模型，在纯浏览器内用 Oklab 感知色空间直接映射 173 种 Artkal S-5mm 真实豆色，照片永不离开本机，3 秒稳出图纸。",
+          "工程上也解决了一个高频小坑：很多工具预览画布、色号清单和打印稿各算各的，导致买豆颗数对不上格子。我把全站收敛为单一颜色矩阵真源（Single Matrix Source），预览、颗粒统计、PNG 与 A4 打印全部消费同一份矩阵，并内置「图例合计 = 非空格」自动校验。"
+        ]
+      },
+      decisions: [
+        {
+          topic: "为什么坚决不用大模型“AI 生成像素画”？",
+          avoid: "常规做法：套多模态图生图接口蹭 AI 热点，生成慢、花钱且网格与真实豆色完全失真。",
+          pick: "我的取舍：纯端侧 Oklab 确定性算法，0 延迟、0 成本、100% 可复现，直击手工拼豆真需求。"
+        },
+        {
+          topic: "如何保证预览图、颗粒清单与打印稿三者零误差？",
+          avoid: "常规做法：三个视图各自采样计算，经常出现颗粒总数与实际格子打架。",
+          pick: "我的取舍：单一颜色矩阵真源驱动全部输出视图，内置总数恒等校验。"
+        }
+      ],
+      links: []
+    },
+    {
+      id: "moots",
+      index: "07",
+      name: "Moots",
+      category: "延伸造物 · X 关系标注扩展",
+      year: "2026.10",
+      status: "v2.1.0 已交付",
+      accent: "#7C5CFF",
+      trayThumb: "./media/trays/tray-01-moots.png",
+      tagline: "刷到谁，就知道是否互关。零额外网络请求、零入侵的 X 时间线轻标注扩展。",
+      hidePipeline: true,
+      metrics: [
+        { label: "角色定位", value: "独立产品 & 实现" },
+        { label: "额外请求", value: "0 次主动抓取" },
+        { label: "主题兼容", value: "浅色 / 暗蓝 / 纯黑" },
+        { label: "数据存储", value: "100% 本地 IndexedDB" }
+      ],
+      media: [
+        { type: "image", tone: "light", label: "浅色时间线", src: "./media/moots-light.png", caption: "在时间线、回复与引用卡片作者名旁轻标「互关」与「关注了你」，融入 X 原生信息流层级。" },
+        { type: "image", tone: "dark", label: "暗夜纯黑模式", src: "./media/moots-dark.png", caption: "自动侦测浅色、暗蓝与纯黑三套主题并切换徽章对比度，深夜刷推绝不出现刺眼白块。" },
+        { type: "image", tone: "light", label: "扩展控制面板", src: "./media/moots-popup.png", caption: "极简弹窗仅保留实时状态、本地缓存规模与一键清空开关，不做多余配置。" },
+        { type: "image", tone: "dark", label: "产品视觉主图", src: "./media/moots-marquee.png", caption: "以紫绿双环交集隐喻「双向互关」概念，同步用于扩展商店主视觉。" }
+      ],
+      editorial: {
+        layout: "essay",
+        quote: "最好的工具扩展，应该像空气一样融入原站——平时几乎察觉不到存在，但在你需要确认关系的那半秒，答案已经安静地躺在那里。",
+        quoteCite: "MAKER ESSAY · ZERO-INTRUSION EXTENSION",
+        lead: "高频在 X 上与同行和读者互动时，遇到一条熟面孔评论，想确认彼此是不是互关，总得悬停头像等卡片加载甚至点进主页再退回。这个微摩擦每天重复几十次，极易打断浏览心流。",
+        paragraphs: [
+          "为了彻底规避账号风控，Moots 坚持 100% 被动读流设计：绝不后台轮询 X GraphQL 接口，而是只监听解析 X 原本就已返回给当前页面的 JSON 关系字段，离线存入本地 IndexedDB，零云端上传、零额外请求。",
+          "在高频改版的 X 前端里，直接注入全局 CSS 极易串样式。我把所有标注徽章封装进 Shadow DOM 做完全样式隔离，适配浅色/暗蓝/纯黑三套主题，并在 280px–1000px 窄屏自动降级为微圆点态，同时补齐了渲染性能基准回归。"
+        ]
+      },
+      decisions: [
+        {
+          topic: "如何获取用户关系数据，同时绝对不碰平台风控红线？",
+          avoid: "常规做法：后台静默调接口轮询拉取全量关注列表，极易触发限流甚至封号。",
+          pick: "我的取舍：100% 被动读流，只解析页面既有响应体中的关系字段，0 额外请求。"
+        },
+        {
+          topic: "如何在频繁改版的第三方网页里保持样式稳定？",
+          avoid: "常规做法：向原站 DOM 注入全局样式类，改版即错位或污染原站 UI。",
+          pick: "我的取舍：Shadow DOM 强隔离 + 三套主题自动侦测 + 窄屏微圆点降级。"
+        }
+      ],
+      links: []
+    },
+    {
       id: "yunnan-darkroom",
-      index: "05",
+      index: "08",
       name: "云南电子负片",
-      category: "Three.js / GSAP 交互实验",
+      category: "延伸造物 · Three.js 暗房实验",
       year: "2026.11",
       status: "双端 60fps 交互实验",
       accent: "#B8323E",
       trayThumb: "./media/trays/tray-05-yunnan.png",
-      tagline: "把一次云南胶片旅行，做成红光暗房里的交互显影记忆。",
+      tagline: "把一次云南胶片旅行，做成红光暗房里的 7 幕交互显影记忆。",
+      hidePipeline: true,
       metrics: [
         { label: "核心技术", value: "Three.js + GSAP" },
         { label: "叙事结构", value: "7 幕暗房显影仪式" },
@@ -308,128 +561,32 @@
         { label: "体验标准", value: "0 报错双端实测" }
       ],
       media: [
-        {
-          type: "image",
-          tone: "dark",
-          label: "红光暗房 4 卷胶卷台",
-          src: "./media/yunnan-rolls.jpg",
-          caption: "进入暗房后的核心选卷台：大理、沙溪、香格里拉、丽江四卷 400 度胶卷排开，轻触任意一卷即可拉出底片。"
-        },
-        {
-          type: "image",
-          tone: "dark",
-          label: "红笔圈选底片小样",
-          src: "./media/yunnan-contact.jpg",
-          caption: "复刻真实胶片摄影师的 Contact Sheet（接触印相表）：用红笔手绘圈出想冲印的几格底片进入显影池。"
-        },
-        {
-          type: "image",
-          tone: "dark",
-          label: "木夹晾绳翻面批注",
-          src: "./media/yunnan-line.jpg",
-          caption: "显影后的照片夹在暗房晾绳上随拖拽轻微晃动，轻触任意一张可丝滑翻面阅读当时的手写旅行短记。"
-        },
-        {
-          type: "image",
-          tone: "dark",
-          label: "启程手写信纸",
-          src: "./media/yunnan-letter.jpg",
-          caption: "开篇第一幕以一封写给自己的信纸收起情绪，让整段浏览从“刷照片”变成一次安静的沉浸叙事。"
-        }
+        { type: "image", tone: "dark", label: "红光暗房 4 卷胶卷台", src: "./media/yunnan-rolls.jpg", caption: "进入暗房后的核心选卷台：大理、沙溪、香格里拉、丽江四卷 400 度胶卷排开，轻触拉出底片。" },
+        { type: "image", tone: "dark", label: "红笔圈选底片小样", src: "./media/yunnan-contact.jpg", caption: "复刻真实胶片摄影师的 Contact Sheet：用红笔手绘圈出心仪底片进入暗房显影池。" },
+        { type: "image", tone: "dark", label: "木夹晾绳翻面批注", src: "./media/yunnan-line.jpg", caption: "显影照片夹在物理曲线晾绳上随拖拽轻微晃动，轻触翻面阅读当时的手写旅行短记。" },
+        { type: "image", tone: "dark", label: "启程手写信纸", src: "./media/yunnan-letter.jpg", caption: "开篇第一幕以一封写给自己的手写信收起情绪，让浏览从“刷图”变成安静的沉浸叙事。" }
       ],
-      problem:
-        "走完大理、沙溪、香格里拉和丽江后，几百张照片躺在手机相册里很快就会被日常截图淹没。普通的瀑布流相册网页浏览太快、缺少停顿感，很难留住一趟旅行当时的空气和情绪。",
-      solution:
-        "用红光暗房作为贯穿全站的物理隐喻，将浏览过程重构为 7 幕带真实阻尼与细微机械音效的仪式：拆信 → 选 4 卷胶卷 → 拉出底片检视 → 在小样表上红笔圈选 → 暗房显影 → 木夹晾绳拖拽翻面看背面手写批注。",
+      editorial: {
+        layout: "essay",
+        quote: "数字时代的相册滑动太快了，我想借红光暗房的物理阻尼，帮一趟好不容易走完的旅行重新找回一点停顿感。",
+        quoteCite: "MAKER ESSAY · TACTILE WEB EXPERIMENT",
+        lead: "走完大理、沙溪、香格里拉和丽江后，几百张照片躺在手机相册里很快就会被日常截图淹没。普通的瀑布流网页打开五秒就会被划走，留不住当时山里的空气和情绪。",
+        paragraphs: [
+          "我用红光暗房作为贯穿全站的物理隐喻，把看照片重构为 7 幕带阻尼和细微机械音效的仪式：拆开启程信 → 选 4 座城市 400 度胶卷 → 拉出底片条检视 → 在接触印相表上用红笔圈选想冲印的帧 → 显影 → 在木夹晾绳上拖拽晃动并翻面读背后的手写短笺。",
+          "这个项目也是我专门用来探索「网页能多接近实体触感」的审美实验：主动克制照片数量，用 GSAP 精细编排物理时间轴，并在桌面与手机端控制渲染负载跑通 0 报错双端 QA。"
+        ]
+      },
       decisions: [
         {
-          topic: "为什么砍掉传统相册网格，改用慢节奏的暗房物理交互？",
-          avoid: "常规做法：做一个常规响应式相册墙，按日期罗列几十张图，打开 5 秒就划走。",
-          pick: "我的取舍：主动克制照片数量、放大单次互动质感——通过选卷、拉片、圈选与翻面创造参与感，专门打磨「网页能多接近实体触感」的体验上限。"
+          topic: "为什么砍掉高效率的瀑布流网格，改用慢节奏暗房交互？",
+          avoid: "常规做法：做一个常规响应式相册墙罗列几十张图，效率高但毫无情绪停留。",
+          pick: "我的取舍：反效率地放大单次实体触感，用选卷、拉片、圈选与翻面创造专属记忆点。"
         },
         {
-          topic: "如何在强视觉动效下保证桌面与手机端都顺滑不卡顿？",
-          avoid: "常规做法：堆砌高开销全屏后处理滤镜与未压缩原图，移动端掉帧发热、布局错乱。",
-          pick: "我的取舍：用 GSAP 精细编排阻尼时间轴、控制单幕渲染负载并建立桌面/移动双端 FPS 与控制台 0 报错 QA 检查流。"
+          topic: "强动效页面如何避免在手机端掉帧卡顿？",
+          avoid: "常规做法：堆砌重型全屏 WebGL 滤镜与未压缩原图，移动端直接发热错位。",
+          pick: "我的取舍：精细编排 GSAP 时间轴并按单幕控制渲染负载，建立双端 FPS 与 0 报错验收流。"
         }
-      ],
-      pipelineHeading: "红光暗房 4 段沉浸交互仪式",
-      pipeline: [
-        { step: "01", title: "启程信与选卷台", desc: "红光安全灯氛围入场，在 4 座城市 400 胶卷间任选" },
-        { step: "02", title: "拉片与放大镜检视", desc: "带物理阻尼拉出胶片条，轻触单格预览正片光影" },
-        { step: "03", title: "接触印相红笔圈选", desc: "在底片小样上用红笔圈出心仪帧，触发暗房显影" },
-        { step: "04", title: "木夹晾绳翻面读记", desc: "照片悬于物理曲线晾绳，轻触翻转阅读背后短笺" }
-      ],
-      links: []
-    },
-    {
-      id: "travel-workbench",
-      index: "06",
-      name: "旅游营销工作台",
-      category: "商业 AI 产品 · v0.10.2",
-      year: "2026.10",
-      status: "商业付费产品",
-      accent: "#2B5288",
-      trayThumb: "./media/trays/tray-06-travel.png",
-      tagline: "给亲子游、研学与旅行社用的一站式桌面 AI 营销工作台——一场活动的全部宣传物料，一个工作台收口交付。",
-      metrics: [
-        { label: "当前版本", value: "桌面端 v0.10.2" },
-        { label: "我的职责", value: "模板 / 规则 / Skill / 验收" },
-        { label: "模板沉淀", value: "9 套图文与长图排法" },
-        { label: "核心攻关", value: "防 AI 乱改实拍与二维码" }
-      ],
-      media: [
-        {
-          type: "image",
-          tone: "light",
-          label: "工作台物料库实机",
-          src: "./media/travel-materials.jpg",
-          caption: "桌面软件真实界面：按活动维度集中管理全部海报（7 张多尺寸）与公众号 8 屏长图，并一键联动底层 Codex / Agent 引擎。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "冲突先停下追问",
-          src: "./media/travel-verify.jpg",
-          caption: "Human-in-the-loop 核对机制：1 分 51 秒梳理完 6 份零散 Word 资料后，精准拦截前后日期冲突并列出关键缺失项，绝不带着幻觉瞎出图。"
-        },
-        {
-          type: "image",
-          tone: "dark",
-          label: "活动海报成品",
-          src: "./media/travel-poster.jpg",
-          caption: "官方示例活动《可可奇遇记》一键产出的横版宣传海报：兼顾主视觉情绪、卖点勾选清单与排版层级。"
-        },
-        {
-          type: "image",
-          tone: "light",
-          label: "研学知识图文卡",
-          src: "./media/travel-knowledge.jpg",
-          caption: "同一份活动资料卡联动生成小红书/公众号配套知识图文卡，保证多渠道内容口径完全一致。"
-        }
-      ],
-      problem:
-        "亲子游、研学营与中小旅行社每次筹备新活动，都需要从零散的行程 Word、会议记录与实拍照片里反复整理信息，再找设计做多尺寸海报和 8 屏公众号长图，通常耗时长、沟通成本高，而直接用通用大模型生图又极易把真实营地照片画歪、把报名二维码画废。",
-      solution:
-        "深度参与核心公众号模块（nova-travel-article，兼容 WorkBuddy / Codex / Claude Code）的模板拆解、出图规则打磨、Skill/脚本迭代与效果验收；沉淀 9 套图文与长图双排法模板，将零散资料整理、冲突核对、长图分段生成与实拍保真贴图收进稳定可控的商业交付流程。",
-      decisions: [
-        {
-          topic: "大模型老是把客户实拍人像、真实风景和二维码改面目全非，怎么破局？",
-          avoid: "常规做法：让文生图模型把实拍图和二维码一起重绘进海报，人脸容易畸变、二维码扫不出来，根本无法商用。",
-          pick: "我的取舍：拆分“AI 创意层”与“确定性保真层”——推动落地「连续底图拼接 + 绿幕占位原样贴实拍 + 纯白块贴真二维码」规范，兼顾视觉质感与 100% 商用可用。"
-        },
-        {
-          topic: "客户给的多份活动资料经常前后矛盾、缺价格缺年龄，怎么防 AI 胡编？",
-          avoid: "常规做法：直接把乱糟糟的附件丢给模型一键生成推文，模型顺手编造错误出发日期或价格引发客诉。",
-          pick: "我的取舍：在生成物料前设立强制「资料卡结构化 + 冲突暂停追问（Human-in-the-loop）」门禁——信息对不上就先停下问清关键 3 项，确认无误再批量出图。"
-        }
-      ],
-      pipelineHeading: "从零散资料到商用长图的安全交付链路",
-      pipeline: [
-        { step: "01", title: "零散资料结构化", desc: "自动梳理行程表、会议纪要与照片库，生成标准活动资料卡" },
-        { step: "02", title: "冲突拦截追问", desc: "检出前后日期/价格矛盾与缺项，先停下确认零幻觉" },
-        { step: "03", title: "9 套模板底图生成", desc: "按双排法模板输出分段连续底图，预留绿幕与纯白位" },
-        { step: "04", title: "实拍与二维码保真合成", desc: "原样贴入真实活动照与可扫二维码，持续 Bad Case 验收" }
       ],
       links: []
     }
@@ -1133,14 +1290,500 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 全高沉浸式高定案例志渲染器
+     6. 差异化杂志级案例志 + 一案一策专属实证渲染引擎（v3.4）
      ------------------------------------------------------------------------ */
+  const modalEvidenceSlot = document.getElementById("modalEvidenceSlot");
+  const modalGallerySection = document.getElementById("modalGallerySection");
+  const modalPipelineBlock = document.getElementById("modalPipelineBlock");
+  const siteToast = document.getElementById("siteToast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    if (!siteToast) return;
+    siteToast.textContent = msg;
+    siteToast.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => siteToast.classList.remove("is-show"), 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function normalizeForNgram(s) {
+    return String(s).replace(/[\s，。！？、：；“”"'（）()《》【】\[\]\-—….,!?;:\n\r]/g, "").toLowerCase();
+  }
+
+  function calc3GramOverlap(text, ref) {
+    const a = normalizeForNgram(text);
+    const b = normalizeForNgram(ref);
+    if (a.length < 6 || b.length < 6) return 0;
+    const setB = new Set();
+    for (let i = 0; i <= b.length - 3; i++) setB.add(b.slice(i, i + 3));
+    let hit = 0;
+    const total = a.length - 2;
+    for (let i = 0; i < total; i++) {
+      if (setB.has(a.slice(i, i + 3))) hit++;
+    }
+    return Math.round((hit / total) * 100);
+  }
+
+  function renderEvidenceWidget(work) {
+    if (!modalEvidenceSlot) return;
+    modalEvidenceSlot.innerHTML = "";
+    if (!work.evidenceType) {
+      modalEvidenceSlot.hidden = true;
+      return;
+    }
+    modalEvidenceSlot.hidden = false;
+
+    // 决定实证模块摆在画廊前还是画廊后（打破千篇一律的顺序）
+    if (modalGallerySection && modalEvidenceSlot.parentNode) {
+      if (work.evidencePosition === "after-gallery") {
+        modalGallerySection.after(modalEvidenceSlot);
+      } else {
+        modalGallerySection.before(modalEvidenceSlot);
+      }
+    }
+
+    if (work.evidenceType === "travel-badcases") {
+      let activeIdx = 0;
+      const draw = () => {
+        const item = work.badcases[activeIdx];
+        modalEvidenceSlot.innerHTML = `
+          <div class="ev-head">
+            <div class="ev-title-wrap">
+              <span class="ev-kicker">LIVE EVIDENCE · 商业 Bad Case 破局对照</span>
+              <h3>三道商用死穴：常规文生图 vs v0.10.2 解法</h3>
+            </div>
+            <div class="ev-tabs" role="tablist">
+              ${work.badcases.map((bc, i) => `
+                <button type="button" class="ev-tab-btn ${i === activeIdx ? "is-active" : ""}" data-bc-idx="${i}">
+                  ${escapeHtml(bc.tab)}
+                </button>`).join("")}
+            </div>
+          </div>
+          <div class="ev-compare-grid">
+            <div class="ev-box">
+              <span class="ev-box-label ev-box-label--bad">✕ 常规直出翻车</span>
+              <h4>${escapeHtml(item.badTitle)}</h4>
+              <p>${escapeHtml(item.badDesc)}</p>
+            </div>
+            <div class="ev-box">
+              <span class="ev-box-label ev-box-label--good">✓ v0.10.2 商用解法</span>
+              <h4>${escapeHtml(item.goodTitle)}</h4>
+              <p>${escapeHtml(item.goodDesc)}</p>
+            </div>
+          </div>
+        `;
+        modalEvidenceSlot.querySelectorAll("[data-bc-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => { activeIdx = Number(btn.dataset.bcIdx); draw(); });
+        });
+      };
+      draw();
+    } else if (work.evidenceType === "site-compare") {
+      let mode = "old";
+      const draw = () => {
+        const rows = work.siteCompare[mode];
+        const isOld = mode === "old";
+        modalEvidenceSlot.innerHTML = `
+          <div class="ev-head">
+            <div class="ev-title-wrap">
+              <span class="ev-kicker">LIVE EVIDENCE · 现网实测 vs V4.0 双区架构</span>
+              <h3>PC (1440×900) 与移动 (390×844) 诊断对照</h3>
+            </div>
+            <div class="ev-tabs">
+              <button type="button" class="ev-tab-btn ${isOld ? "is-active" : ""}" data-cmp="old">V2.2 现网 6 项卡点</button>
+              <button type="button" class="ev-tab-btn ${!isOld ? "is-active" : ""}" data-cmp="new">V4.0 架构与 QA 解法</button>
+            </div>
+          </div>
+          <ul class="ev-list">
+            ${rows.map((r) => `
+              <li>
+                <span class="ev-dot ${isOld ? "ev-dot--bad" : "ev-dot--good"}">${isOld ? "✕" : "✓"}</span>
+                <div><strong>${escapeHtml(r.title)}：</strong>${escapeHtml(r.desc)}</div>
+              </li>`).join("")}
+          </ul>
+        `;
+        modalEvidenceSlot.querySelectorAll("[data-cmp]").forEach((btn) => {
+          btn.addEventListener("click", () => { mode = btn.dataset.cmp; draw(); });
+        });
+      };
+      draw();
+    } else if (work.evidenceType === "eval-sandbox") {
+      renderYiyaoEvalSandbox();
+    }
+  }
+
+  function renderYiyaoEvalSandbox() {
+    let currentPlat = "xhs";
+    let currentPreset = "ai";
+    let lastFixed = null;
+
+    modalEvidenceSlot.innerHTML = `
+      <div class="ev-head">
+        <div class="ev-title-wrap">
+          <span class="ev-kicker">INTERACTIVE SANDBOX · 真实生产规则硬检引擎</span>
+          <h3>现场试玩：去 AI 味 + 跨平台（小红书 / 抖音）合规质检台</h3>
+        </div>
+      </div>
+
+      <div class="eval-toolbar">
+        <div class="eval-group">
+          <span class="eval-group-label">内置样例：</span>
+          ${Object.entries(EVAL_PRESETS).map(([k, p]) => `
+            <button type="button" class="ev-tab-btn ${k === currentPreset ? "is-active" : ""}" data-eval-preset="${k}">
+              ${escapeHtml(p.label)}
+            </button>`).join("")}
+        </div>
+        <div class="eval-group">
+          <span class="eval-group-label">目标平台：</span>
+          <button type="button" class="ev-tab-btn is-active" id="evalPlatXhs" data-eval-plat="xhs">小红书（严检品牌 &amp; ≤20字）</button>
+          <button type="button" class="ev-tab-btn" id="evalPlatDy" data-eval-plat="dy">抖音（放行软件全称）</button>
+        </div>
+      </div>
+
+      <div class="eval-grid">
+        <div class="eval-panel">
+          <div class="eval-field-head">
+            <span>标题（支持自由编辑）</span>
+            <span id="evalTitleCounter">0 / 20 字</span>
+          </div>
+          <input class="eval-input" id="evalTitleInput" type="text" />
+
+          <div class="eval-field-head">
+            <span>口播正文（每行一个气口）</span>
+            <span id="evalBodyCounter">0 字 · 约 0 秒</span>
+          </div>
+          <textarea class="eval-textarea" id="evalScriptInput"></textarea>
+
+          <div class="eval-actions">
+            <button type="button" class="pill-link pill-link--dark" id="evalAutoFixBtn">⚡ 一键按规则初修</button>
+            <button type="button" class="pill-link" id="evalClearBtn">清空重写</button>
+          </div>
+
+          <div class="eval-diff-box" id="evalDiffBox">
+            <div class="eval-field-head">
+              <span style="color:#059669">✓ 规则初修建议已生成</span>
+              <button type="button" class="eval-apply-btn" id="evalApplyFixBtn">覆盖回填并复检 →</button>
+            </div>
+            <pre class="eval-diff-pre" id="evalDiffPre"></pre>
+          </div>
+        </div>
+
+        <div class="eval-panel">
+          <div class="eval-banner state-block" id="evalBanner">
+            <div class="eval-score-row">
+              <span class="eval-score-num" id="evalScore">0</span>
+              <span class="eval-badge" id="evalBadge">READY</span>
+            </div>
+            <div class="eval-summary" id="evalSummary">实时运行 55 条 AI 毒词 + 平台禁词 + 气口校验</div>
+          </div>
+
+          <div class="eval-stats">
+            <div class="eval-stat"><strong id="evalStatBlock">0</strong><span>硬阻断</span></div>
+            <div class="eval-stat"><strong id="evalStatWarn">0</strong><span>气口/定语</span></div>
+            <div class="eval-stat"><strong id="evalStatMaxLine">0 字</strong><span>最长单行</span></div>
+            <div class="eval-stat"><strong id="evalStatOverlap">0%</strong><span>3-gram 重合</span></div>
+          </div>
+
+          <div class="eval-field-head">
+            <span>原文风险高亮</span>
+            <span id="evalIssueCount">共 0 条</span>
+          </div>
+          <div class="eval-preview" id="evalPreview"></div>
+          <div class="eval-issues" id="evalIssues"></div>
+        </div>
+      </div>
+    `;
+
+    const titleInput = document.getElementById("evalTitleInput");
+    const scriptInput = document.getElementById("evalScriptInput");
+    const titleCounter = document.getElementById("evalTitleCounter");
+    const bodyCounter = document.getElementById("evalBodyCounter");
+    const banner = document.getElementById("evalBanner");
+    const scoreEl = document.getElementById("evalScore");
+    const badgeEl = document.getElementById("evalBadge");
+    const summaryEl = document.getElementById("evalSummary");
+    const statBlock = document.getElementById("evalStatBlock");
+    const statWarn = document.getElementById("evalStatWarn");
+    const statMaxLine = document.getElementById("evalStatMaxLine");
+    const statOverlap = document.getElementById("evalStatOverlap");
+    const issueCount = document.getElementById("evalIssueCount");
+    const previewEl = document.getElementById("evalPreview");
+    const issuesEl = document.getElementById("evalIssues");
+    const diffBox = document.getElementById("evalDiffBox");
+    const diffPre = document.getElementById("evalDiffPre");
+
+    function runAudit() {
+      const title = titleInput.value || "";
+      const script = scriptInput.value || "";
+      const fullText = `${title}\n${script}`;
+      const titleLen = title.trim().length;
+      const maxTitle = currentPlat === "xhs" ? 20 : 30;
+      titleCounter.textContent = `${titleLen} / ${maxTitle} 字`;
+
+      const cleanChars = normalizeForNgram(script).length;
+      bodyCounter.textContent = `${cleanChars} 有效字 · 约 ${Math.round(cleanChars / 4.2)} 秒`;
+
+      const issues = [];
+      const blockHighlights = new Set();
+
+      if (currentPlat === "xhs" && titleLen > 20) {
+        issues.push({ level: "block", title: `小红书标题超长（${titleLen} 字 > 20 字上限）`, fix: "删去括号补充词压进 18 字内。" });
+      }
+      FORBIDDEN_WORDS.forEach((w) => {
+        if (fullText.includes(w)) {
+          blockHighlights.add(w);
+          issues.push({ level: "block", title: `高危禁词/引流词：「${w}」`, fix: "改为中性互动表达（如「评论区聊聊」）。" });
+        }
+      });
+      if (currentPlat === "xhs") {
+        XHS_BRANDS.forEach((b) => {
+          const m = fullText.match(b.re);
+          if (m) {
+            m.forEach((hit) => blockHighlights.add(hit));
+            issues.push({ level: "block", title: `小红书第三方品牌词拦截：「${b.label}」`, fix: `替换为「${b.fix}」（抖音端可保留原名）。` });
+          }
+        });
+      }
+      AI_CLICHE_RULES.forEach((rule) => {
+        if (fullText.includes(rule.term)) {
+          blockHighlights.add(rule.term);
+          issues.push({ level: "block", title: `${rule.cat}：「${rule.term}」`, fix: `改口语：「${rule.fix}」` });
+        }
+      });
+
+      const heavyRe = /[^，。！？、：；“”"'\n]{9,}的[^，。！？、：；“”"'\n]{1,6}(?:工具|方法|能力|清单|文档|方案|岗位|建议)/g;
+      let hm;
+      while ((hm = heavyRe.exec(script)) !== null) {
+        issues.push({ level: "warn", title: `超长嵌套定语：「${hm[0]}」`, fix: "拆成两句短口语，避免说明书腔。" });
+      }
+
+      const lines = script.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+      let maxLineLen = 0;
+      lines.forEach((line, idx) => {
+        const len = normalizeForNgram(line).length;
+        if (len > maxLineLen) maxLineLen = len;
+        if (len > 18) {
+          issues.push({ level: "warn", title: `第 ${idx + 1} 行气口过长（${len} 字 > 18 字）`, fix: "在停顿处断成两行防念喘。" });
+        }
+      });
+
+      const overlap = calc3GramOverlap(script, MOTHER_REF);
+      const blockCount = issues.filter((i) => i.level === "block").length;
+      const warnCount = issues.filter((i) => i.level === "warn").length;
+      const score = cleanChars === 0 && titleLen === 0 ? 0 : Math.max(8, Math.min(100, 100 - blockCount * 11 - warnCount * 5));
+
+      banner.classList.remove("state-pass", "state-warn", "state-block");
+      if (cleanChars === 0 && titleLen === 0) {
+        banner.classList.add("state-warn");
+        badgeEl.textContent = "READY";
+        summaryEl.textContent = "输入任意口播稿，或点击上方内置样例立刻体验";
+      } else if (blockCount > 0) {
+        banner.classList.add("state-block");
+        badgeEl.textContent = "BLOCK";
+        summaryEl.textContent = `命中 ${blockCount} 项硬阻断，点击「一键按规则初修」看实时降噪`;
+      } else if (warnCount > 0) {
+        banner.classList.add("state-warn");
+        badgeEl.textContent = "WARN";
+        summaryEl.textContent = `0 硬阻断！仅余 ${warnCount} 处长气口/定语可微调`;
+      } else {
+        banner.classList.add("state-pass");
+        badgeEl.textContent = "PASS";
+        summaryEl.textContent = "0 阻断 / 0 提醒！达到直接进提词器开拍标准";
+      }
+
+      scoreEl.textContent = String(score);
+      statBlock.textContent = String(blockCount);
+      statWarn.textContent = String(warnCount);
+      statMaxLine.textContent = `${maxLineLen} 字`;
+      statOverlap.textContent = `${overlap}%`;
+      issueCount.textContent = `共 ${issues.length} 条`;
+
+      let html = escapeHtml(script || "（正文为空）");
+      Array.from(blockHighlights).sort((a, b) => b.length - a.length).forEach((t) => {
+        if (!t) return;
+        const safe = escapeHtml(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        html = html.replace(new RegExp(safe, "g"), `<span class="hl-block">${escapeHtml(t)}</span>`);
+      });
+      const renderedLines = html.split("\n").map((ln, idx) => {
+        const len = normalizeForNgram(lines[idx] || "").length;
+        return len > 18 ? `<span class="hl-warn">[${len}字]</span> ${ln}` : ln;
+      });
+      previewEl.innerHTML = renderedLines.join("\n");
+
+      if (issues.length === 0 && (cleanChars > 0 || titleLen > 0)) {
+        issuesEl.innerHTML = `
+          <div class="eval-issue-item">
+            <span class="eval-tag eval-tag--pass">PASS</span>
+            <div><strong>全部确定性规则通过</strong> — 0 AI 毒词、0 平台禁词、全行气口 ≤ 18 字，可直接进入独立盲审或双端分装。</div>
+          </div>`;
+      } else {
+        issuesEl.innerHTML = issues.map((it) => `
+          <div class="eval-issue-item">
+            <span class="eval-tag ${it.level === "block" ? "eval-tag--block" : "eval-tag--warn"}">${it.level === "block" ? "阻断" : "提醒"}</span>
+            <div><strong>${escapeHtml(it.title)}</strong> · ${escapeHtml(it.fix)}</div>
+          </div>`).join("");
+      }
+    }
+
+    function autoFix() {
+      let title = titleInput.value || "";
+      let script = scriptInput.value || "";
+      if (!title.trim() && !script.trim()) return;
+
+      [...AI_CLICHE_RULES].sort((a, b) => b.term.length - a.term.length).forEach((r) => {
+        const rep = r.fix.split("/")[0].trim();
+        title = title.split(r.term).join(rep);
+        script = script.split(r.term).join(rep);
+      });
+      const forbidMap = {
+        "全网最强": "很顺手的", "全网第一": "实用", "宇宙第一": "实用",
+        "天花板": "很稳的", "碾压": "比之前快", "吊打": "比之前稳",
+        "私信领": "评论区聊聊", "加微信": "评论区交流", "公众号回复": "评论区交流",
+        "评论区扣1": "评论区聊聊", "扣1领": "评论区聊聊", "梯子": "网络", "翻墙": "访问", "科学上网": "访问"
+      };
+      Object.entries(forbidMap).forEach(([k, v]) => {
+        title = title.split(k).join(v);
+        script = script.split(k).join(v);
+      });
+      if (currentPlat === "xhs") {
+        XHS_BRANDS.forEach((b) => {
+          title = title.replace(b.re, b.fix);
+          script = script.replace(b.re, b.fix);
+        });
+        title = title.replace(/（.*?）|\(.*?\)/g, "").trim();
+        if (title.length > 20) title = title.slice(0, 19);
+      }
+      script = script.replace(/能(?:直接)?读本地文件的桌面\s*AI\s*工具/g, "电脑里能读文件夹的 AI");
+      const splitLines = [];
+      script.split(/\n+/).forEach((line) => {
+        const clean = line.trim();
+        if (!clean) return;
+        if (normalizeForNgram(clean).length <= 18) {
+          splitLines.push(clean);
+        } else {
+          clean.split(/[，。！？；,!?]+/).map((s) => s.trim()).filter(Boolean).forEach((p) => {
+            if (p.length <= 18) splitLines.push(p);
+            else for (let i = 0; i < p.length; i += 15) splitLines.push(p.slice(i, i + 15));
+          });
+        }
+      });
+      const fixedScript = splitLines.join("\n");
+      lastFixed = { title, script: fixedScript };
+      diffPre.textContent = `【初修标题】${title}\n\n【初修正文】\n${fixedScript}`;
+      diffBox.classList.add("is-visible");
+    }
+
+    function loadPreset(key) {
+      currentPreset = key;
+      modalEvidenceSlot.querySelectorAll("[data-eval-preset]").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.evalPreset === key);
+      });
+      titleInput.value = EVAL_PRESETS[key].title;
+      scriptInput.value = EVAL_PRESETS[key].script;
+      diffBox.classList.remove("is-visible");
+      runAudit();
+    }
+
+    modalEvidenceSlot.querySelectorAll("[data-eval-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => loadPreset(btn.dataset.evalPreset));
+    });
+    modalEvidenceSlot.querySelectorAll("[data-eval-plat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentPlat = btn.dataset.evalPlat;
+        modalEvidenceSlot.querySelectorAll("[data-eval-plat]").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.evalPlat === currentPlat);
+        });
+        runAudit();
+      });
+    });
+
+    titleInput.addEventListener("input", runAudit);
+    scriptInput.addEventListener("input", runAudit);
+    document.getElementById("evalAutoFixBtn").addEventListener("click", autoFix);
+    document.getElementById("evalClearBtn").addEventListener("click", () => {
+      titleInput.value = "";
+      scriptInput.value = "";
+      diffBox.classList.remove("is-visible");
+      runAudit();
+    });
+    document.getElementById("evalApplyFixBtn").addEventListener("click", () => {
+      if (!lastFixed) return;
+      titleInput.value = lastFixed.title;
+      scriptInput.value = lastFixed.script;
+      diffBox.classList.remove("is-visible");
+      runAudit();
+      showToast("已覆盖回填并完成复检！");
+    });
+
+    loadPreset("ai");
+  }
+
+  function renderEditorialBody(work) {
+    modalNarrative.innerHTML = "";
+    const ed = work.editorial;
+    if (!ed) return;
+
+    const quoteHtml = ed.quote
+      ? `<blockquote class="editorial-pullquote"><p>“${escapeHtml(ed.quote)}”</p>${ed.quoteCite ? `<cite>${escapeHtml(ed.quoteCite)}</cite>` : ""}</blockquote>`
+      : "";
+
+    if (ed.layout === "split") {
+      modalNarrative.innerHTML = `
+        ${quoteHtml}
+        <div class="editorial-split">
+          <div class="editorial-chapters">
+            ${(ed.chapters || []).map((ch) => `
+              <article class="editorial-chapter">
+                <span class="case-block-num">${escapeHtml(ch.kicker)}</span>
+                <h3>${escapeHtml(ch.title)}</h3>
+                <p>${escapeHtml(ch.body)}</p>
+              </article>`).join("")}
+          </div>
+          <aside class="editorial-sidebar">
+            <h4>${escapeHtml(ed.sidebarTitle || "KEY HIGHLIGHTS")}</h4>
+            <ul>
+              ${(ed.sidebarItems || []).map((it) => `
+                <li><strong>${escapeHtml(it.title)}</strong>${escapeHtml(it.desc)}</li>`).join("")}
+            </ul>
+          </aside>
+        </div>
+      `;
+    } else if (ed.layout === "two-col") {
+      modalNarrative.innerHTML = `
+        ${quoteHtml}
+        <div class="editorial-two-col">
+          ${(ed.cols || []).map((col) => `
+            <article class="editorial-col-card">
+              <span class="case-block-num">${escapeHtml(col.kicker)}</span>
+              <h3>${escapeHtml(col.title)}</h3>
+              <p>${escapeHtml(col.body)}</p>
+            </article>`).join("")}
+        </div>
+      `;
+    } else if (ed.layout === "essay") {
+      modalNarrative.innerHTML = `
+        ${quoteHtml}
+        <div class="editorial-essay">
+          <p class="editorial-essay-lead">${escapeHtml(ed.lead || "")}</p>
+          ${(ed.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+        </div>
+      `;
+    }
+  }
+
   function renderMediaStage(work, mediaIdx) {
     const item = work.media[mediaIdx] || work.media[0];
+    if (!item) return;
     currentMediaItem = item;
     modalStageFrame.innerHTML = "";
 
-    // 根据素材明暗自动匹配浅灰画廊台座 / 深曜石影院台座（彻底消除黑边 letterbox）
     const tone = item.tone === "dark" ? "dark" : "light";
     modalStageBox.classList.toggle("is-tone-light", tone === "light");
     modalStageBox.classList.toggle("is-tone-dark", tone === "dark");
@@ -1168,7 +1811,6 @@
     }
 
     modalCaptionText.textContent = item.caption || item.label || "";
-
     modalMediaTabs.querySelectorAll(".film-thumb-btn").forEach((tab, idx) => {
       tab.classList.toggle("is-active", idx === mediaIdx);
     });
@@ -1222,7 +1864,6 @@
       sheetShell.style.setProperty("--case-accent", work.accent || "#2563EB");
     }
 
-    // 吸顶栏 + 卷首
     modalIndex.textContent = work.index;
     modalMiniTitle.textContent = work.name;
     modalCategory.textContent = work.category;
@@ -1232,7 +1873,6 @@
     modalTagline.textContent = work.tagline;
     modalTrayThumb.src = work.trayThumb;
 
-    // 行动按钮
     modalCtaRow.innerHTML = "";
     (work.links || []).forEach((lnk) => {
       const a = document.createElement("a");
@@ -1244,7 +1884,6 @@
       modalCtaRow.appendChild(a);
     });
 
-    // 4 格关键指标带
     modalMetrics.innerHTML = "";
     (work.metrics || []).forEach((m) => {
       const cell = document.createElement("div");
@@ -1255,60 +1894,52 @@
       modalMetrics.appendChild(cell);
     });
 
-    // 带真实小图预览的胶片切换条
-    modalMediaTabs.innerHTML = "";
-    if (work.media.length > 1) {
-      work.media.forEach((m, mIdx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "film-thumb-btn" + (mIdx === 0 ? " is-active" : "");
+    // 画廊按需展示（例如亦垚工作台主打实时可交互质检台，不放假截图）
+    if (work.media && work.media.length > 0) {
+      if (modalGallerySection) modalGallerySection.hidden = false;
+      modalMediaTabs.innerHTML = "";
+      if (work.media.length > 1) {
+        work.media.forEach((m, mIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "film-thumb-btn" + (mIdx === 0 ? " is-active" : "");
 
-        const prev = document.createElement("span");
-        prev.className = "film-thumb-preview";
-        const thumbImg = document.createElement("img");
-        thumbImg.src = m.type === "video" ? (m.poster || "") : m.src;
-        thumbImg.alt = "";
-        prev.appendChild(thumbImg);
-        if (m.type === "video") {
-          const play = document.createElement("span");
-          play.className = "film-play-dot";
-          play.textContent = "▶";
-          prev.appendChild(play);
-        }
+          const prev = document.createElement("span");
+          prev.className = "film-thumb-preview";
+          const thumbImg = document.createElement("img");
+          thumbImg.src = m.type === "video" ? (m.poster || "") : m.src;
+          thumbImg.alt = "";
+          prev.appendChild(thumbImg);
+          if (m.type === "video") {
+            const play = document.createElement("span");
+            play.className = "film-play-dot";
+            play.textContent = "▶";
+            prev.appendChild(play);
+          }
 
-        const lbl = document.createElement("span");
-        lbl.className = "film-thumb-label";
-        lbl.textContent = m.label;
+          const lbl = document.createElement("span");
+          lbl.className = "film-thumb-label";
+          lbl.textContent = m.label;
 
-        btn.appendChild(prev);
-        btn.appendChild(lbl);
-        btn.addEventListener("click", () => renderMediaStage(work, mIdx));
-        modalMediaTabs.appendChild(btn);
-      });
+          btn.appendChild(prev);
+          btn.appendChild(lbl);
+          btn.addEventListener("click", () => renderMediaStage(work, mIdx));
+          modalMediaTabs.appendChild(btn);
+        });
+      }
+      renderMediaStage(work, 0);
+      renderModalCursorBar(work);
+    } else {
+      if (modalGallerySection) modalGallerySection.hidden = true;
+      modalStageFrame.innerHTML = "";
+      modalMediaTabs.innerHTML = "";
+      modalCursorBar.hidden = true;
     }
-    renderMediaStage(work, 0);
-    renderModalCursorBar(work);
 
-    // 痛点 × 解法两栏编辑排印
-    modalNarrative.innerHTML = "";
-    [
-      { num: "01 / PROBLEM", title: "场景与真实痛点", body: work.problem },
-      { num: "02 / APPROACH", title: "产品思路与闭环", body: work.solution }
-    ].forEach((col) => {
-      const div = document.createElement("div");
-      div.className = "narrative-col";
-      const k = document.createElement("span");
-      k.className = "case-block-num";
-      k.textContent = col.num;
-      const h = document.createElement("h3");
-      h.textContent = col.title;
-      const p = document.createElement("p");
-      p.textContent = col.body;
-      div.append(k, h, p);
-      modalNarrative.appendChild(div);
-    });
+    renderEvidenceWidget(work);
+    renderEditorialBody(work);
 
-    // 关键产品决策与取舍（常规做法 → 我的取舍）
+    // 关键取舍
     modalDecisions.innerHTML = "";
     (work.decisions || []).forEach((dec) => {
       const card = document.createElement("article");
@@ -1336,30 +1967,31 @@
       modalDecisions.appendChild(card);
     });
 
-    // 4 步核心工作流条
-    modalPipelineHeading.textContent = work.pipelineHeading || "核心产品链路";
-    modalPipeline.innerHTML = "";
-    (work.pipeline || []).forEach((st) => {
-      const el = document.createElement("div");
-      el.className = "pipeline-step";
-      el.innerHTML = `<span class="pipeline-step-num"></span><strong class="pipeline-step-title"></strong><p class="pipeline-step-desc"></p>`;
-      el.querySelector(".pipeline-step-num").textContent = st.step;
-      el.querySelector(".pipeline-step-title").textContent = st.title;
-      el.querySelector(".pipeline-step-desc").textContent = st.desc;
-      modalPipeline.appendChild(el);
-    });
+    // 系统工作流按需显示（独立造物随笔不强塞企业 4 步流程图，打破模板感）
+    if (work.hidePipeline || !work.pipeline || work.pipeline.length === 0) {
+      if (modalPipelineBlock) modalPipelineBlock.hidden = true;
+    } else {
+      if (modalPipelineBlock) modalPipelineBlock.hidden = false;
+      modalPipelineHeading.textContent = work.pipelineHeading || "核心产品链路";
+      modalPipeline.innerHTML = "";
+      work.pipeline.forEach((st) => {
+        const el = document.createElement("div");
+        el.className = "pipeline-step";
+        el.innerHTML = `<span class="pipeline-step-num"></span><strong class="pipeline-step-title"></strong><p class="pipeline-step-desc"></p>`;
+        el.querySelector(".pipeline-step-num").textContent = st.step;
+        el.querySelector(".pipeline-step-title").textContent = st.title;
+        el.querySelector(".pipeline-step-desc").textContent = st.desc;
+        modalPipeline.appendChild(el);
+      });
+    }
 
-    // 底部下一件作品衔接卡
     nextCaseTitle.textContent = `${nextWork.index} · ${nextWork.name}`;
     nextCaseSub.textContent = nextWork.tagline;
     nextCaseThumb.src = nextWork.trayThumb;
 
-    // 切换作品时立刻滚回案例志顶部
     if (sheetScroll) {
       sheetScroll.scrollTop = 0;
-      requestAnimationFrame(() => {
-        sheetScroll.scrollTop = 0;
-      });
+      requestAnimationFrame(() => { sheetScroll.scrollTop = 0; });
     }
   }
 
@@ -1414,6 +2046,8 @@
       return;
     }
     if (!modal.hidden && lightbox.hidden) {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (e.key === "ArrowLeft") renderWorkModal(currentWorkIndex - 1);
       if (e.key === "ArrowRight") renderWorkModal(currentWorkIndex + 1);
       return;
@@ -1431,6 +2065,7 @@
       try {
         await navigator.clipboard.writeText(email);
         copyEmailBtn.textContent = "已复制";
+        showToast("已复制邮箱 3538209774@qq.com");
         setTimeout(() => { copyEmailBtn.textContent = "复制"; }, 1800);
       } catch {
         copyEmailBtn.textContent = "请手动复制";
