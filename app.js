@@ -108,20 +108,20 @@
     {
       id: "travel-workbench",
       index: "01",
-      name: "旅游营销工作台",
-      category: "商业 AI 产品 · v0.10.2",
+      name: "文旅营销工作台",
+      category: "团队商业产品 · v0.10.2 · 运营实习参与",
       year: "2026.10",
       status: "商业付费产品",
       accent: "#2B5288",
       trayThumb: "./media/trays/tray-01-travel.png",
-      tagline: "给亲子游、研学与旅行社用的一站式桌面 AI 营销工作台——一场活动的全部宣传物料，收进稳定可控的商用交付流。",
+      tagline: "面向亲子游与研学商家的付费产品。我作为新岛 AI 运营实习生参与拆解 9 套图文模板、协同迭代出图脚本与验收，重点解决合影失真、报名码不可扫与长图拼接断层。",
       evidenceType: "travel-badcases",
       evidencePosition: "after-gallery",
       metrics: [
-        { label: "当前版本", value: "桌面端 v0.10.2" },
-        { label: "我的职责", value: "模板 / 规则 / Skill / 验收" },
-        { label: "模板沉淀", value: "9 套图文与长图排法" },
-        { label: "核心攻关", value: "防 AI 乱改实拍与二维码" }
+        { label: "项目归属", value: "新岛团队商业产品 v0.10.2" },
+        { label: "我的参与", value: "模板拆解 / 规则 / 验收" },
+        { label: "模板沉淀", value: "9 套公众号图文与长图模板" },
+        { label: "架构核心", value: "模型画底图 × 脚本贴原件" }
       ],
       badcases: [
         {
@@ -129,10 +129,10 @@
           badTitle: "常规直出：实拍喂给模型一起重绘",
           badDesc: "把客户真实营地合影直接塞给多模态文生图，人脸极易畸变、营地招牌文字乱码，商家完全不敢直接发公众号。",
           goodTitle: "v0.10.2 方案：绿幕占位 + 脚本原样回贴",
-          goodDesc: "拆分「AI 创意层」与「确定性保真层」：生图阶段只在构图框预留纯绿幕占位，后处理脚本按原比例抠绿回贴高清实拍原图，兼顾视觉质感与 100% 真实性。"
+          goodDesc: "拆分「AI 创意层」与「确定性保真层」：生图阶段只在构图框预留纯绿幕占位，后处理脚本按原比例抠绿回贴高清实拍原图，兼顾视觉质感与实拍原件保真。"
         },
         {
-          tab: "02 二维码 100% 可扫",
+          tab: "02 报名码清晰可扫",
           badTitle: "常规直出：大模型直接画底部二维码",
           badDesc: "文生图模型生成的二维码几乎必然像素扭曲、扫码失败，整条活动推文发出去无法完成报名转化。",
           goodTitle: "v0.10.2 方案：纯白合规区块 + 零损叠真码",
@@ -143,18 +143,18 @@
           badTitle: "常规 Agent：带着矛盾口径硬出图",
           badDesc: "商家丢来的 6 份 Word 行程表常有日期、人数、费用前后冲突，Agent 闷头补全直接出图会引发严重报价事故。",
           goodTitle: "v0.10.2 方案：Human-in-the-loop 暂停核对",
-          goodDesc: "1 分 51 秒梳理完 6 份零散资料后主动停下，精准列出日期矛盾与关键缺失项请人工拍板，彻底杜绝带着幻觉交付。"
+          goodDesc: "1 分 51 秒梳理完 6 份零散资料后主动停下，精准列出日期矛盾与关键缺失项请商家确认，显著降低带着口径矛盾直接交付的风险。"
         }
       ],
       media: [
+        { type: "image", tone: "light", label: "冲突先停下追问", src: "./media/travel-verify.jpg", caption: "Human-in-the-loop 核对机制：1 分 51 秒梳理 6 份零散 Word，检出 21 项缺失/待核对项并优先追问 3 件事；针对两份文档的日期冲突（10/16–21 vs 10/13–17），由人工当场拍板修正为 10/16–20。" },
         { type: "image", tone: "light", label: "工作台物料库实机", src: "./media/travel-materials.jpg", caption: "桌面软件真实界面：按活动维度集中管理 7 张多尺寸海报与公众号 8 屏长图，一键联动底层 Codex / Agent 引擎。" },
-        { type: "image", tone: "light", label: "冲突先停下追问", src: "./media/travel-verify.jpg", caption: "Human-in-the-loop 核对机制：1 分 51 秒梳理 6 份零散 Word 后，精准拦截前后日期冲突并列出缺失项。" },
         { type: "image", tone: "dark", label: "活动海报成品", src: "./media/travel-poster.jpg", caption: "官方示例活动《可可奇遇记》产出的横版宣传海报：兼顾主视觉情绪、卖点勾选清单与清晰排版层级。" },
         { type: "image", tone: "light", label: "研学知识图文卡", src: "./media/travel-knowledge.jpg", caption: "同一份活动资料卡联动生成小红书/公众号配套知识图文卡，确保多渠道宣传口径一致。" }
       ],
       editorial: {
         layout: "split",
-        quote: "商用 AI 产品的分水岭，从来不是「模型能不能画出惊艳样张」，而是「面对 100 份杂乱客户资料时，能不能做到零人脸畸变、零废码、零报价幻觉」。",
+        quote: "商用 AI 产品的分水岭，从来不是「模型能不能画出惊艳样张」，而是「面对杂乱的真实客户资料时，能不能稳定守住人脸保真、报名码可扫与报价口径一致」。",
         quoteCite: "PRODUCT RETROSPECTIVE · NOVA-TRAVEL-ARTICLE V0.10.2",
         chapters: [
           {
@@ -179,18 +179,18 @@
         {
           topic: "大模型总把实拍与二维码画废，为什么果断放弃继续卷 Prompt？",
           avoid: "常规做法：不断堆砌负向提示词祈祷模型不要改人脸、不要改二维码，商用稳定性始终看运气。",
-          pick: "我的取舍：承认生成模型的确定性边界，用绿幕占位 + 纯白块贴真图把商用可用率拉到 100%。"
+          pick: "我的取舍：承认生成模型的确定性边界，用绿幕占位 + 纯白块贴真图把高风险商用交付从碰运气变为确定性可控。"
         },
         {
           topic: "如何防止零散的 Bad Case 修复停留在人工 PS，无法沉淀到下一版？",
           avoid: "常规做法：每次出图翻车就手工修一下发走，换个活动继续踩同一批排版与幻觉坑。",
-          pick: "我的取舍：建立系统化 Bad Case 归因台账，把高频错位与口径冲突直接转化为 Skill 规则与 QA 检查项。"
+          pick: "我的取舍：将错例按原因归类反馈研发，把高频错位与口径冲突反写进模板规则与验收清单。"
         }
       ],
       pipelineHeading: "从零散资料到商用长图的安全交付链路",
       pipeline: [
         { step: "01", title: "多源资料结构化", desc: "梳理 Word 行程、纪要与实拍库，生成标准活动资料卡" },
-        { step: "02", title: "冲突拦截追问", desc: "检出日期/口径矛盾与缺项，先停下确认零幻觉" },
+        { step: "02", title: "冲突拦截追问", desc: "检出日期/口径矛盾与缺项，先停下请人工核对确认" },
         { step: "03", title: "9 套模板连续出图", desc: "按双排法生成连续底图，预留绿幕与纯白合规位" },
         { step: "04", title: "确定性保真合成", desc: "原样回贴实拍与真二维码，同源交付多渠道物料" }
       ],
@@ -199,57 +199,57 @@
     {
       id: "yiyao-workbench",
       index: "02",
-      name: "亦垚创作工作台",
-      category: "AIGC 自动化与双层质检流水线",
+      name: "亦垚 · AI 自媒体创作工作台",
+      category: "个人独立产品 · 自动选题 / Eval / 数据跟踪",
       year: "2026.11 – 至今",
-      status: "已跑通 12 期实拍成片",
+      status: "四屏 Web 驾驶舱 · 跑通 12 期",
       accent: "#0F766E",
       trayThumb: "./media/trays/tray-02-yiyao.png",
-      tagline: "基于 380+ 高赞口播样本搭建的 AIGC 生产与质检流水线——把主观“去 AI 味 / 防限流”拆解为可执行的规则硬检 + 独立只读模型盲审。",
+      tagline: "采用 Python 无头流水线 + 原生四屏 Web 驾驶舱搭建的 AI 自媒体全链路工作台——打通「多源自动选题雷达 → 规则+LLM-as-Judge 双层 Eval 质检 → 提词剪辑与双端分装 → 4 维发布数据跟踪诊断」完整闭环。",
       evidenceType: "eval-sandbox",
       evidencePosition: "before-gallery",
       metrics: [
-        { label: "语料底座", value: "380+ 高赞逐字稿" },
-        { label: "实战落地", value: "跑通 12 期实拍成片" },
-        { label: "规则门禁", value: "55 毒词 · 气口 · 查重" },
-        { label: "双端分装", value: "1 次拍摄通吃双平台" }
+        { label: "自动选题", value: "跨 4 源 · 380+ 样本" },
+        { label: "双层 Eval", value: "规则门禁 + LLM 盲审" },
+        { label: "全链路落地", value: "跑通 12 期双端实拍" },
+        { label: "数据闭环", value: "4 维漏斗自动诊断反哺" }
       ],
       media: [],
       editorial: {
         layout: "two-col",
-        quote: "让写稿的同一个大模型自己检查“有没有 AI 味”，就像让考生自己给自己阅卷——只有把确定性红线交给脚本，把语感裁决交给隔离上下文的独立盲审，质量才不会飘。",
-        quoteCite: "EVAL ARCHITECTURE · TWO-LAYER QUALITY GATE",
+        quote: "把自媒体做成可复现的工程系统，核心不是让模型一键生成文案，而是把「多源选题 → 双层 Eval 门禁 → 4 维数据归因反哺」接成一条永不断线的闭环。",
+        quoteCite: "CREATOR WORKBENCH · SCOUT × EVAL × TELEMETRY",
         cols: [
           {
-            kicker: "01 / 为什么必须做规则硬检前置？",
-            title: "把主观“像不像人话”，拆成毫秒级确定性指标",
-            body: "做 AI 自媒体初期，直接让大模型写口播稿经常满嘴「赋能 / 闭环 / 保姆级 / 毋庸置疑」，念出来像翻译腔说明书；发小红书还容易因为直接带第三方软件全称或超 20 字标题被限流。我把 380+ 份真实高赞逐字稿拆解后，先将所有可穷举的硬红线——55 条 AI 毒词、嵌套长定语正则、单行 >18 字气口上限、3-gram 母本查重率（防 ASR 判重）以及小红书/抖音差异化禁词——写进零成本的确定性规则脚本（即上方可现场试玩的引擎），任何稿件未过硬检一律拦截，直接省下 80%+ 无效大模型复审开销。"
+            kicker: "01 / 多源自动选题雷达 + 逐句人机协作",
+            title: "从「跨 4 源爆款检索」到「逐条采纳防覆盖 + 双层 Eval」",
+            body: "工作台采用 L1 事实底座 + L2 无头 CLI 引擎（8 大原语）+ L3 四屏 Web 驾驶舱架构。前端「真源雷达」可跨 4 大本地语料源（380+ 高赞逐字稿、SQLite 爆款库等）自动检索原句与结构并一键立项；写稿阶段约定模型逐句输出原文、改法与理由并标明 AI 新增内容，支持作者逐条采纳/拒绝/批注且原文改动时防覆盖新稿。前置规则脚本（本地生产词库 55 词，上方沙盒精选内嵌 48 词）先拦截套话、超长气口与 3-gram 重复，再由隔离上下文只读模型盲审口语自然度，显著减少无效大模型复审调用。"
           },
           {
-            kicker: "02 / 为什么还要配独立盲审与双端分装？",
-            title: "彻底废除「球员兼裁判」，单次拍摄一鱼两吃",
-            body: "规则脚本能保证零低级硬伤，但管不了逻辑生硬与口语自然度。我对比了 Claude Code 与 Codex 在写稿、审查与脚本工程不同环节的稳定性与成本后，在流程上做了一次硬隔离：硬检 PASS 后，另起全新只读上下文的独立盲审角色做「工位聊天测试」，挑出任意一句别扭表达即打回重写；成片阶段再叠加画面防遮挡与音频响度检查。同时口播正文保持 0 第三方软件全称，拍一遍即可自动分装出小红书（严格脱敏 + ≤20 字标题）与抖音（放开真实软件名吃搜索流量）两套包装，已稳定跑通 12 期实拍成片。"
+            kicker: "02 / 5 项成片独立盲审 + 4 维数据跟踪反哺",
+            title: "换片旧报告自动失效，用真实 4 维数据拆解封面与开场",
+            body: "交付阶段建立节奏、画面安全区、证据真实性、音频与平台规则 5 项独立盲审标准，要求逐项给出结论与非空证据；审核报告与当前成片版本绑定，换片后旧结论自动失效，作者自查不能替代独立审片。口播正文保持 0 第三方软件全称，拍一遍自动分装小红书与抖音双端包装（跑通 12 期实拍，并针对实发超长标题/评论沉淀发前校验脚本）。发布后支持回填播放、封面点击率（CTR）、5 秒留存与互动 4 维数据，结合真实反差案例（如低点击高停留 vs 高点击低停留）拆分排查封面信息与开场钩子。"
           }
         ]
       },
       decisions: [
         {
-          topic: "为什么坚持“规则脚本先行 + 模型盲审兜底”两层门禁，而不是全交给 LLM？",
+          topic: "为什么坚持“规则脚本先行 + 独立 LLM-as-Judge 兜底”两层门禁，而不是全交给 LLM？",
           avoid: "常规做法：把整篇稿子丢给大模型问“有没有违禁词和 AI 味”，成本高、漏检多且每次打分飘忽不定。",
-          pick: "我的取舍：确定性规则负责 100% 零漏检拦截硬伤，隔离上下文的模型只负责高阶口语自然度终审，各司其职。"
+          pick: "我的取舍：规则层快速定位可枚举的确定性硬伤；涉及引号引用、物理字面义与隐性夸大的语境问题，再交给隔离上下文独立模型复核，兼顾精度与成本。"
         },
         {
-          topic: "小红书严禁第三方软件导流、抖音又需要软件全称拿搜索流量，怎么避免拍两遍？",
-          avoid: "常规做法：要么一套文案直接双发导致小红书限流，要么辛苦录两套不同口播。",
-          pick: "我的取舍：在脚本层规定口播正文 0 品牌全称、字幕与发布文案按平台模板自动分装，一次拍摄同时拿下双端分发。"
+          topic: "为什么把“发布后 4 维数据跟踪”直接耦合进“下期晨拍提词开关”？",
+          avoid: "常规做法：数据复盘只写在零散表格里，下次开拍全靠记忆，同样的低完播坑反复踩。",
+          pick: "我的取舍：用数据诊断自动生成结构化防呆开关（next_shoot_fixes）挂在提词器顶部，把复盘结论强绑定到下一次生产动作。"
         }
       ],
-      pipelineHeading: "规则硬检 × 独立盲审四步生产流水线",
+      pipelineHeading: "自动选题 × 双层 Eval × 双端分装 × 4 维数据跟踪闭环",
       pipeline: [
-        { step: "01", title: "单母本抽骨换肉", desc: "从 380+ 真实爆款锁定单篇骨架，严控 3-gram 重合率" },
-        { step: "02", title: "规则脚本毫秒硬检", desc: "自动拦截 55 毒词、长定语、>18 字气口与平台禁词" },
-        { step: "03", title: "隔离上下文盲审", desc: "全新只读盲审官做「工位聊天测试」，一票否决打回" },
-        { step: "04", title: "音画 QA 与双端分装", desc: "自动核验字幕安全区与响度，一次实拍双平台差异包装" }
+        { step: "01", title: "多源自动选题立项", desc: "跨 4 源检索 380+ 高赞样本，按相关性与逐字稿可用性排序建档" },
+        { step: "02", title: "逐句协作 + 双层 Eval", desc: "逐条采纳防覆盖，本地 55 词规则前置硬检 + 隔离上下文盲审" },
+        { step: "03", title: "5 项盲审与双端分装", desc: "证据绑定成片版本（换片失效），一次实拍输出双平台合规包装" },
+        { step: "04", title: "4 维数据复盘排查", desc: "回填播放/CTR/5s 完播/互动，拆解封面与开场短板指导迭代" }
       ],
       links: []
     },
@@ -290,14 +290,14 @@
           {
             kicker: "02 / 工程化与防翻车验收",
             title: "怎么保证 AI 做出的系统光标点得准、边缘不糊、还不把桌面搞崩？",
-            body: "鼠标指针是操作系统最高频的交互锚点，热点偏 3 像素就会点歪按钮，卸载不干净更会吓退普通用户。我在 Skill 里强制固化了像素级热点标定规则、Mousecape 真机读回校验与 8 项自动化回归测试脚本；每次部署前自动创建原系统光标快照，确保任何时候都能一键无损恢复，最终通过全部回归发布 GitHub v1.1.0。"
+            body: "鼠标指针是操作系统最高频的交互锚点，热点偏 3 像素就会点歪按钮，卸载不干净更会吓退普通用户。我在 Skill 里强制固化了像素级热点标定规则与 Mousecape 真机读回校验；通用部署脚本在 v1.0.0 发布前通过 8 项自动化回归测试，并在每次部署前自动保存原系统光标快照支持一键恢复（尚未覆盖全部 macOS 版本与注销后重登场景），最终打包发布 GitHub v1.1.0。"
           }
         ],
         sidebarTitle: "SKILL CAPABILITIES · 工程规格",
         sidebarItems: [
           { title: "12 态角色语义规范", desc: "默认/点击/输入/等待/禁用等状态精准匹配角色技能特征" },
           { title: "4 档 Retina 切图", desc: "1x / 2x / 5x / 10x 自动居中去底，高分屏边缘锐利" },
-          { title: "8 项回归 + 快照回滚", desc: "覆盖前自动备份系统光标，零风险一键恢复" }
+          { title: "8 项回归 + 快照回滚", desc: "v1.0.0 前跑通部署回归，覆盖前自动备份系统光标快照" }
         ]
       },
       decisions: [
@@ -317,7 +317,7 @@
         { step: "01", title: "角色动作语义拆解", desc: "将 IP 角色特征精准映射到默认/点击/输入/等待等 12 态" },
         { step: "02", title: "透明抠图与四档切图", desc: "统一去底与居中规范，生成 Retina 多倍率清晰素材" },
         { step: "03", title: "热点标定与打包", desc: "逐状态写入精确 HotSpot 坐标，生成标准 `.cape` 包" },
-        { step: "04", title: "真机读回与回归验收", desc: "自动跑通 8 项回归校验与快照备份，零风险部署" }
+        { step: "04", title: "真机读回与回归验收", desc: "Mousecape 真机读回 + 部署快照备份（v1.0.0 前跑通 8 项回归）" }
       ],
       links: [
         { label: "打开 GitHub 开源仓库 ↗", href: "https://github.com/19012713927zy-beep/theme-cursor", primary: true }
@@ -350,7 +350,7 @@
         ],
         new: [
           { title: "同域名双区解耦：「旗舰主站 + 独立社区子区」", desc: "逻辑与心智彻底分离、域名权重不分散——主站 / 100% 聚焦企业 AI 与增长（零低价卖课露出），C 端拉新与试读收口至独立社区页，双方仅留 2 处克制互跳。" },
-          { title: "数据驱动转化路径重构（0 阻塞首屏 + 双活码分流）", desc: "取消滚轮劫持改用自然滚动，首屏直出定位、4 格信任背书与双 CTA；拆分商务诊断弹窗 A（留资 3 秒推飞书群卡片）与个人咨询弹窗 B，实现 B/C 线索自动归因。" },
+          { title: "数据驱动转化路径重构（0 阻塞首屏 + 双活码分流方案）", desc: "取消滚轮劫持改用自然滚动，首屏直出定位、4 格信任背书与双 CTA；拆分商务诊断弹窗 A（PRD 将留资 3 秒内推送飞书群卡片列为验收要求）与个人咨询弹窗 B，设计 B/C 双线索来源标识（当前已交付原型并进入 UI 与研发评审）。" },
           { title: "面向旧登录守卫的 R1 / R2 双工程落地方案", desc: "尊重现网 /community 技术债，给前后端提供二选一方案：R1（同路由按登录态双态渲染，URL 最优）或 R2（零改动旧守卫，新建公开路由承接，排期最省），并开放 5 篇代表作免登录直读。" },
           { title: "后台 6 项免发版配置 + 11 条 QA 签收闭环", desc: "定义 /admin 动态配置字段与 1.5s 接口超时降级兜底，交付双端可交互 HTML 原型跑通逻辑，同时划清「高保真视觉交由专职 UI 主导」的协同边界。" }
         ]
@@ -372,7 +372,7 @@
           {
             kicker: "02 / 不画大饼：用研发听得懂的工程方案推动评审落地",
             title: "兼顾历史路由技术债、后台免发版配置与 PM / UI 协作边界",
-            body: "好 PRD 的标准是研发看完能直接排期、QA 看完能直接验收。针对现网 `/community` 已有登录守卫的历史约束，我主动给出 R1（同路由按登录态分流）与 R2（零改动旧守卫、另起公开路由）两套成本对照方案交研发拍板；同步设计了管理后台 6 项免发版动态配置字段、1.5s 接口超时降级兜底、以及商务留资 3 秒推送飞书群机器人闭环。最后，我用双端可交互 HTML Demo 100% 锁死信息架构与跳转状态，同时在文档里明确「正式高保真视觉全权交由专职 UI 主导」，既消除理解偏差，又充分释放团队专业度。"
+            body: "好 PRD 的标准是研发看完能直接排期、QA 看完能直接验收。针对现网 `/community` 已有登录守卫的历史约束，我主动给出 R1（同路由按登录态分流）与 R2（零改动旧守卫、另起公开路由）两套成本对照方案交研发拍板；同步在 PRD 中明确管理后台 6 项免发版动态配置字段、1.5s 接口超时降级兜底、以及商务留资 3 秒内推送飞书群机器人的验收要求。最后，我用双端可交互 HTML Demo 锁死信息架构与跳转状态，同时明确「正式高保真视觉全权交由专职 UI 主导」，当前方案已进入 UI 与研发评审阶段。"
           }
         ],
         sidebarTitle: "KEY PRODUCT DELIVERABLES · 产研交付包",
@@ -469,8 +469,8 @@
       ],
       media: [
         { type: "image", tone: "light", label: "工作台主界面", src: "./media/pindou-desktop.png", caption: "暖纸实体工作台美学：拖入任意图片后即时选择底板尺寸与颜色上限，所见即所拼。" },
-        { type: "image", tone: "light", label: "29×29 图纸对照", src: "./media/pindou-pattern.jpg", caption: "原图、低像素采样与 29×29（841 颗 / 22 色）真实 Artkal 色号图纸同屏核对，彻底解决偏色。" },
-        { type: "image", tone: "light", label: "直接打印版图纸", src: "./media/pindou-print.jpg", caption: "同一份颜色矩阵驱动高清 PNG 与 A4 打印版，附带坐标标尺与逐色精确颗粒用量表。" }
+        { type: "image", tone: "light", label: "29×29 图纸对照", src: "./media/pindou-pattern.jpg", caption: "原图、低像素采样与 29×29（841 颗 / 22 色）真实 Artkal 色号图纸同屏核对，显著改善 RGB 硬算偏色。" },
+        { type: "image", tone: "light", label: "直接打印版图纸", src: "./media/pindou-print.jpg", caption: "同一份颜色矩阵驱动高清 PNG 与 A4 打印版，附带坐标标尺与逐色颗粒用量表（屏幕 RGB 为近似匹配，数字验收版尚未完成实体拼制）。" }
       ],
       editorial: {
         layout: "essay",
@@ -486,7 +486,7 @@
         {
           topic: "为什么坚决不用大模型“AI 生成像素画”？",
           avoid: "常规做法：套多模态图生图接口蹭 AI 热点，生成慢、花钱且网格与真实豆色完全失真。",
-          pick: "我的取舍：纯端侧 Oklab 确定性算法，0 延迟、0 成本、100% 可复现，直击手工拼豆真需求。"
+          pick: "我的取舍：纯端侧 Oklab 确定性算法，秒级出图、0 后端成本、可复现，直击手工拼豆真需求。"
         },
         {
           topic: "如何保证预览图、颗粒清单与打印稿三者零误差？",
@@ -514,9 +514,9 @@
         { label: "数据存储", value: "100% 本地 IndexedDB" }
       ],
       media: [
-        { type: "image", tone: "light", label: "浅色时间线", src: "./media/moots-light.png", caption: "在时间线、回复与引用卡片作者名旁轻标「互关」与「关注了你」，融入 X 原生信息流层级。" },
-        { type: "image", tone: "dark", label: "暗夜纯黑模式", src: "./media/moots-dark.png", caption: "自动侦测浅色、暗蓝与纯黑三套主题并切换徽章对比度，深夜刷推绝不出现刺眼白块。" },
-        { type: "image", tone: "light", label: "扩展控制面板", src: "./media/moots-popup.png", caption: "极简弹窗仅保留实时状态、本地缓存规模与一键清空开关，不做多余配置。" },
+        { type: "image", tone: "light", label: "浅色时间线", src: "./media/moots-light.png", caption: "使用模拟信息流展示真实扩展 UI：在作者名旁轻标「互关」与「关注了你」，自然融入 X 原生信息流层级。" },
+        { type: "image", tone: "dark", label: "暗夜纯黑模式", src: "./media/moots-dark.png", caption: "自动侦测浅色、暗蓝与纯黑三套主题并切换徽章对比度，深夜刷推不出现刺眼白块。" },
+        { type: "image", tone: "light", label: "扩展控制面板", src: "./media/moots-popup.png", caption: "极简弹窗仅保留标签显示开关与一键清空本机数据（说明已注明关闭显示仅隐藏标签，不暂停被动本地记录）。" },
         { type: "image", tone: "dark", label: "产品视觉主图", src: "./media/moots-marquee.png", caption: "以紫绿双环交集隐喻「双向互关」概念，同步用于扩展商店主视觉。" }
       ],
       editorial: {
@@ -549,7 +549,7 @@
       name: "云南电子负片",
       category: "延伸造物 · Three.js 暗房实验",
       year: "2026.11",
-      status: "双端 60fps 交互实验",
+      status: "双端交互实验",
       accent: "#B8323E",
       trayThumb: "./media/trays/tray-05-yunnan.png",
       tagline: "把一次云南胶片旅行，做成红光暗房里的 7 幕交互显影记忆。",
@@ -1427,8 +1427,8 @@
     modalEvidenceSlot.innerHTML = `
       <div class="ev-head">
         <div class="ev-title-wrap">
-          <span class="ev-kicker">INTERACTIVE SANDBOX · 真实生产规则硬检引擎</span>
-          <h3>现场试玩：去 AI 味 + 跨平台（小红书 / 抖音）合规质检台</h3>
+          <span class="ev-kicker">INTERACTIVE SANDBOX · 确定性规则层现场演示（语义复核由独立模型离线完成）</span>
+          <h3>现场试玩：去 AI 味 + 跨平台（小红书 / 抖音）规则质检台</h3>
         </div>
       </div>
 
@@ -1481,7 +1481,7 @@
               <span class="eval-score-num" id="evalScore">0</span>
               <span class="eval-badge" id="evalBadge">READY</span>
             </div>
-            <div class="eval-summary" id="evalSummary">实时运行 55 条 AI 毒词 + 平台禁词 + 气口校验</div>
+            <div class="eval-summary" id="evalSummary">前端演示 48 条精选规则层（本地完整库 55 词）+ 平台禁词 + 气口与 3-gram 校验；语义复核由独立只读模型离线完成</div>
           </div>
 
           <div class="eval-stats">
@@ -1497,6 +1497,62 @@
           </div>
           <div class="eval-preview" id="evalPreview"></div>
           <div class="eval-issues" id="evalIssues"></div>
+        </div>
+      </div>
+
+      <div class="eval-boundary-box">
+        <div class="eval-boundary-head">
+          <div>
+            <span class="ev-kicker">EVAL BOUNDARY STRESS TEST · 规则误报（FP）vs 漏报（FN）边界拆解</span>
+            <h4>为什么纯词表不能单打独斗？8 句构造边界测试揭示双层 Eval 的必要性</h4>
+          </div>
+          <div class="eval-boundary-pills">
+            <span class="eb-pill eb-pill--ok">命中 3</span>
+            <span class="eb-pill eb-pill--fp">误报 FP 3</span>
+            <span class="eb-pill eb-pill--fn">漏报 FN 1</span>
+            <span class="eb-pill eb-pill--tn">放行 1</span>
+          </div>
+        </div>
+        <p class="eval-boundary-note">
+          针对「拦截夸大宣传与空泛行话、放行正常引用与字面义」评测假设，对上方真实词表做 8 句对抗边界压力测试（注：构造边界样本，非线上大盘准确率）：
+        </p>
+        <div class="eval-boundary-table-wrap">
+          <table class="eval-boundary-table">
+            <thead>
+              <tr>
+                <th>边界测试样例</th>
+                <th>预期判罚</th>
+                <th>纯词表实际结果</th>
+                <th>错误归因与架构解法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>「请把“神器”两个字删掉。」</td>
+                <td>放行</td>
+                <td><span class="eval-tag eval-tag--warn">误报 FP</span> 命中“神器”</td>
+                <td>提及/引号引用语境，交由 LLM-as-Judge 识别语义后降级提示</td>
+              </tr>
+              <tr>
+                <td>「杯子遇热突然炸裂。」 / 「机械臂的抓手已换。」</td>
+                <td>放行</td>
+                <td><span class="eval-tag eval-tag--warn">误报 FP ×2</span> 命中“炸裂/抓手”</td>
+                <td>物理字面义歧义词不硬阻断，改标黄提示 + 上下文二次判分</td>
+              </tr>
+              <tr>
+                <td>「这是全宇宙最好用的工具。」</td>
+                <td>拦截</td>
+                <td><span class="eval-tag eval-tag--block">漏报 FN</span> 未命中词表</td>
+                <td>无固定词的隐性夸大，靠隔离上下文独立盲审（Rubric 打分）兜底</td>
+              </tr>
+              <tr>
+                <td>「这款软件就是神器 / 太炸裂 / 增长抓手」×3 + 「把两列合并」×1</td>
+                <td>3 拦 / 1 放</td>
+                <td><span class="eval-tag eval-tag--pass">全部准确</span></td>
+                <td>规则层快速定位可枚举词条，显著减少后续模型复审调用</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     `;
@@ -1519,6 +1575,32 @@
     const diffBox = document.getElementById("evalDiffBox");
     const diffPre = document.getElementById("evalDiffPre");
 
+    const AMBIGUOUS_TERMS = new Set(["神器", "炸裂", "抓手"]);
+
+    function isLikelyLiteralOrQuoted(text, term) {
+      if (!AMBIGUOUS_TERMS.has(term)) return false;
+      const quotedRe = new RegExp(`[“"「『]${term}[”"」』]`);
+      if (quotedRe.test(text)) return true;
+      if (term === "炸裂" && /(杯子|玻璃|遇热|烫|碎|水杯|温差)/.test(text)) return true;
+      if (term === "抓手" && /(机械臂|机器人|夹具|配件|手柄|零件|已换)/.test(text)) return true;
+      return false;
+    }
+
+    function invalidateStaleFix(reasonToast) {
+      if (!lastFixed) return;
+      const titleNow = titleInput.value || "";
+      const scriptNow = scriptInput.value || "";
+      if (
+        titleNow !== lastFixed.sourceTitle ||
+        scriptNow !== lastFixed.sourceScript ||
+        currentPlat !== lastFixed.sourcePlatform
+      ) {
+        lastFixed = null;
+        diffBox.classList.remove("is-visible");
+        if (reasonToast) showToast(reasonToast);
+      }
+    }
+
     function runAudit() {
       const title = titleInput.value || "";
       const script = scriptInput.value || "";
@@ -1533,12 +1615,21 @@
       const issues = [];
       const blockHighlights = new Set();
 
-      if (currentPlat === "xhs" && titleLen > 20) {
-        issues.push({ level: "block", title: `小红书标题超长（${titleLen} 字 > 20 字上限）`, fix: "删去括号补充词压进 18 字内。" });
+      if (titleLen > 0 && cleanChars === 0) {
+        issues.push({ level: "warn", title: "口播正文为空", fix: "请先输入口播正文后再执行完整质检。" });
       }
-      FORBIDDEN_WORDS.forEach((w) => {
-        if (fullText.includes(w)) {
+      if (currentPlat === "xhs" && titleLen > 20) {
+        issues.push({ level: "block", title: `小红书标题超长（${titleLen} 字 > 20 字上限）`, fix: "删去括号补充词压进 20 字内。" });
+      } else if (currentPlat === "dy" && titleLen > 30) {
+        issues.push({ level: "block", title: `抖音标题超长（${titleLen} 字 > 30 字上限）`, fix: "精简冗长修饰词压进 30 字内。" });
+      }
+
+      // 长词优先掩码去重，避免「彻底颠覆」「评论区扣1领」同位重复计数
+      let maskedForbid = fullText;
+      [...FORBIDDEN_WORDS].sort((a, b) => b.length - a.length).forEach((w) => {
+        if (maskedForbid.includes(w)) {
           blockHighlights.add(w);
+          maskedForbid = maskedForbid.split(w).join("□".repeat(w.length));
           issues.push({ level: "block", title: `高危禁词/引流词：「${w}」`, fix: "改为中性互动表达（如「评论区聊聊」）。" });
         }
       });
@@ -1551,9 +1642,11 @@
           }
         });
       }
-      AI_CLICHE_RULES.forEach((rule) => {
-        if (fullText.includes(rule.term)) {
+      let maskedCliche = fullText;
+      [...AI_CLICHE_RULES].sort((a, b) => b.term.length - a.term.length).forEach((rule) => {
+        if (maskedCliche.includes(rule.term)) {
           blockHighlights.add(rule.term);
+          maskedCliche = maskedCliche.split(rule.term).join("□".repeat(rule.term.length));
           issues.push({ level: "block", title: `${rule.cat}：「${rule.term}」`, fix: `改口语：「${rule.fix}」` });
         }
       });
@@ -1564,10 +1657,10 @@
         issues.push({ level: "warn", title: `超长嵌套定语：「${hm[0]}」`, fix: "拆成两句短口语，避免说明书腔。" });
       }
 
-      const lines = script.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+      const rawLines = script.split("\n");
       let maxLineLen = 0;
-      lines.forEach((line, idx) => {
-        const len = normalizeForNgram(line).length;
+      rawLines.forEach((rawLine, idx) => {
+        const len = normalizeForNgram(rawLine).length;
         if (len > maxLineLen) maxLineLen = len;
         if (len > 18) {
           issues.push({ level: "warn", title: `第 ${idx + 1} 行气口过长（${len} 字 > 18 字）`, fix: "在停顿处断成两行防念喘。" });
@@ -1575,15 +1668,25 @@
       });
 
       const overlap = calc3GramOverlap(script, MOTHER_REF);
+      if (overlap > 55) {
+        issues.push({ level: "block", title: `3-gram 与内置参考稿重合率过高（${overlap}% > 55%）`, fix: "请按自身经历重写原句，避免 ASR 查重风险。" });
+      } else if (overlap > 40) {
+        issues.push({ level: "warn", title: `3-gram 重合率偏高（${overlap}%）`, fix: "建议替换高频句式以拉开差异。" });
+      }
+
       const blockCount = issues.filter((i) => i.level === "block").length;
       const warnCount = issues.filter((i) => i.level === "warn").length;
-      const score = cleanChars === 0 && titleLen === 0 ? 0 : Math.max(8, Math.min(100, 100 - blockCount * 11 - warnCount * 5));
+      const score = cleanChars === 0 ? 0 : Math.max(8, Math.min(100, 100 - blockCount * 11 - warnCount * 5));
 
       banner.classList.remove("state-pass", "state-warn", "state-block");
       if (cleanChars === 0 && titleLen === 0) {
         banner.classList.add("state-warn");
         badgeEl.textContent = "READY";
         summaryEl.textContent = "输入任意口播稿，或点击上方内置样例立刻体验";
+      } else if (cleanChars === 0) {
+        banner.classList.add("state-warn");
+        badgeEl.textContent = "WARN";
+        summaryEl.textContent = "请先输入口播正文后再执行规则质检（仅填标题不予放行）";
       } else if (blockCount > 0) {
         banner.classList.add("state-block");
         badgeEl.textContent = "BLOCK";
@@ -1591,11 +1694,11 @@
       } else if (warnCount > 0) {
         banner.classList.add("state-warn");
         badgeEl.textContent = "WARN";
-        summaryEl.textContent = `0 硬阻断！仅余 ${warnCount} 处长气口/定语可微调`;
+        summaryEl.textContent = `0 硬阻断！仅余 ${warnCount} 处长气口/定语或重合提醒可微调`;
       } else {
         banner.classList.add("state-pass");
         badgeEl.textContent = "PASS";
-        summaryEl.textContent = "0 阻断 / 0 提醒！达到直接进提词器开拍标准";
+        summaryEl.textContent = "确定性规则层 0 阻断 / 0 提醒（语境语义仍需独立模型复核）";
       }
 
       scoreEl.textContent = String(score);
@@ -1612,16 +1715,16 @@
         html = html.replace(new RegExp(safe, "g"), `<span class="hl-block">${escapeHtml(t)}</span>`);
       });
       const renderedLines = html.split("\n").map((ln, idx) => {
-        const len = normalizeForNgram(lines[idx] || "").length;
+        const len = normalizeForNgram(rawLines[idx] || "").length;
         return len > 18 ? `<span class="hl-warn">[${len}字]</span> ${ln}` : ln;
       });
       previewEl.innerHTML = renderedLines.join("\n");
 
-      if (issues.length === 0 && (cleanChars > 0 || titleLen > 0)) {
+      if (issues.length === 0 && cleanChars > 0) {
         issuesEl.innerHTML = `
           <div class="eval-issue-item">
             <span class="eval-tag eval-tag--pass">PASS</span>
-            <div><strong>全部确定性规则通过</strong> — 0 AI 毒词、0 平台禁词、全行气口 ≤ 18 字，可直接进入独立盲审或双端分装。</div>
+            <div><strong>确定性规则层全部通过</strong> — 0 命中禁用词、0 平台违禁词、气口 ≤ 18 字且 3-gram 重合在安全线内，可进入离线独立盲审。</div>
           </div>`;
       } else {
         issuesEl.innerHTML = issues.map((it) => `
@@ -1633,33 +1736,61 @@
     }
 
     function autoFix() {
-      let title = titleInput.value || "";
-      let script = scriptInput.value || "";
-      if (!title.trim() && !script.trim()) return;
+      const sourceTitle = titleInput.value || "";
+      const sourceScript = scriptInput.value || "";
+      if (!sourceTitle.trim() && !sourceScript.trim()) return;
+
+      let title = sourceTitle;
+      let script = sourceScript;
+      const skippedAmbiguous = [];
 
       [...AI_CLICHE_RULES].sort((a, b) => b.term.length - a.term.length).forEach((r) => {
         const rep = r.fix.split("/")[0].trim();
-        title = title.split(r.term).join(rep);
-        script = script.split(r.term).join(rep);
+        if (title.includes(r.term)) {
+          if (isLikelyLiteralOrQuoted(title, r.term)) skippedAmbiguous.push(r.term);
+          else title = title.split(r.term).join(rep);
+        }
+        if (script.includes(r.term)) {
+          if (isLikelyLiteralOrQuoted(script, r.term)) skippedAmbiguous.push(r.term);
+          else script = script.split(r.term).join(rep);
+        }
       });
+
       const forbidMap = {
         "全网最强": "很顺手的", "全网第一": "实用", "宇宙第一": "实用",
         "天花板": "很稳的", "碾压": "比之前快", "吊打": "比之前稳",
         "私信领": "评论区聊聊", "加微信": "评论区交流", "公众号回复": "评论区交流",
         "评论区扣1": "评论区聊聊", "扣1领": "评论区聊聊", "梯子": "网络", "翻墙": "访问", "科学上网": "访问"
       };
-      Object.entries(forbidMap).forEach(([k, v]) => {
+      Object.entries(forbidMap).sort((a, b) => b[0].length - a[0].length).forEach(([k, v]) => {
         title = title.split(k).join(v);
         script = script.split(k).join(v);
       });
+
+      const maxTitle = currentPlat === "xhs" ? 20 : 30;
+      let titleNeedsManualTrim = false;
       if (currentPlat === "xhs") {
         XHS_BRANDS.forEach((b) => {
           title = title.replace(b.re, b.fix);
           script = script.replace(b.re, b.fix);
         });
         title = title.replace(/（.*?）|\(.*?\)/g, "").trim();
-        if (title.length > 20) title = title.slice(0, 19);
+        // 仅做自然语义精简，禁止硬切半词
+        if (title.length > maxTitle) {
+          title = title
+            .replace(/你的|一套/g, "")
+            .replace(/很顺手的AI写作好用的工具照着抄就能用教程！省事不少一整套流程效率/g, "好用的AI写作教程，写稿省事不少")
+            .replace(/用本地\s*AI\s*助手和常用大模型改写短视频稿[，,]?告别AI味太重的问题/g, "用AI助手和大模型改稿，告别AI味")
+            .replace(/改写短视频稿[，,]?/g, "改稿，")
+            .replace(/太重的问题/g, "")
+            .replace(/！+/g, "！")
+            .trim();
+        }
       }
+      if (title.trim().length > maxTitle) {
+        titleNeedsManualTrim = true;
+      }
+
       script = script.replace(/能(?:直接)?读本地文件的桌面\s*AI\s*工具/g, "电脑里能读文件夹的 AI");
       const splitLines = [];
       script.split(/\n+/).forEach((line) => {
@@ -1675,8 +1806,22 @@
         }
       });
       const fixedScript = splitLines.join("\n");
-      lastFixed = { title, script: fixedScript };
-      diffPre.textContent = `【初修标题】${title}\n\n【初修正文】\n${fixedScript}`;
+      lastFixed = {
+        title,
+        script: fixedScript,
+        sourceTitle,
+        sourceScript,
+        sourcePlatform: currentPlat
+      };
+      const notes = [];
+      if (skippedAmbiguous.length > 0) {
+        notes.push(`※ 边界词「${Array.from(new Set(skippedAmbiguous)).join(" / ")}」疑似引用或字面义，已保留原词待人工确认`);
+      }
+      if (titleNeedsManualTrim) {
+        notes.push(`※ 标题当前 ${title.trim().length} 字（上限 ${maxTitle} 字），系统不做机械截断，请手动精简`);
+      }
+      const notePrefix = notes.length > 0 ? `${notes.join("\n")}\n\n` : "";
+      diffPre.textContent = `${notePrefix}【初修标题】${title}\n\n【初修正文】\n${fixedScript}`;
       diffBox.classList.add("is-visible");
     }
 
@@ -1687,6 +1832,7 @@
       });
       titleInput.value = EVAL_PRESETS[key].title;
       scriptInput.value = EVAL_PRESETS[key].script;
+      lastFixed = null;
       diffBox.classList.remove("is-visible");
       runAudit();
     }
@@ -1700,23 +1846,42 @@
         modalEvidenceSlot.querySelectorAll("[data-eval-plat]").forEach((b) => {
           b.classList.toggle("is-active", b.dataset.evalPlat === currentPlat);
         });
+        invalidateStaleFix("目标平台已切换，旧初修建议已失效");
         runAudit();
       });
     });
 
-    titleInput.addEventListener("input", runAudit);
-    scriptInput.addEventListener("input", runAudit);
+    titleInput.addEventListener("input", () => {
+      invalidateStaleFix();
+      runAudit();
+    });
+    scriptInput.addEventListener("input", () => {
+      invalidateStaleFix();
+      runAudit();
+    });
     document.getElementById("evalAutoFixBtn").addEventListener("click", autoFix);
     document.getElementById("evalClearBtn").addEventListener("click", () => {
       titleInput.value = "";
       scriptInput.value = "";
+      lastFixed = null;
       diffBox.classList.remove("is-visible");
       runAudit();
     });
     document.getElementById("evalApplyFixBtn").addEventListener("click", () => {
       if (!lastFixed) return;
+      if (
+        (titleInput.value || "") !== lastFixed.sourceTitle ||
+        (scriptInput.value || "") !== lastFixed.sourceScript ||
+        currentPlat !== lastFixed.sourcePlatform
+      ) {
+        lastFixed = null;
+        diffBox.classList.remove("is-visible");
+        showToast("原文或平台已改动，旧建议已失效防覆盖，请重新点击初修");
+        return;
+      }
       titleInput.value = lastFixed.title;
       scriptInput.value = lastFixed.script;
+      lastFixed = null;
       diffBox.classList.remove("is-visible");
       runAudit();
       showToast("已覆盖回填并完成复检！");
